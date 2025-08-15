@@ -478,13 +478,357 @@ Layer N+1: ░░░░████████░░
 
 ## 14.3 保持寄存器与状态保存
 
+在电源门控期间，逻辑块内的所有状态信息都会丢失。保持寄存器（Retention Register）技术允许在断电前保存关键状态，并在上电后快速恢复，这对于维持系统连续性至关重要。
+
 ### 14.3.1 状态保存的必要性
+
+**状态丢失的影响**
+
+当电源被切断时，所有易失性存储元件（触发器、锁存器、SRAM）的内容都会丢失。这包括：
+
+1. **架构状态**：
+   - 程序计数器（PC）
+   - 状态寄存器（PSR）
+   - 中断使能/屏蔽寄存器
+   - 配置寄存器
+
+2. **微架构状态**：
+   - 流水线寄存器
+   - 缓存标签和有效位
+   - 分支预测器状态
+   - TLB内容
+
+3. **应用数据**：
+   - 中间计算结果
+   - 累加器值
+   - 循环计数器
+   - 临时变量
+
+**状态分类与保存策略**
+
+不是所有状态都需要保存，根据重要性和恢复成本可分为：
+
+```
+状态类型        保存策略              示例
+─────────────────────────────────────────────
+关键状态        必须保存              PC、中断状态
+重要状态        选择性保存            配置寄存器
+可重建状态      不保存，重新计算       缓存内容
+临时状态        不保存                临时变量
+```
+
+**保存开销分析**
+
+状态保存的总开销包括：
+
+$$E_{retention} = E_{save} + E_{hold} \cdot t_{sleep} + E_{restore}$$
+
+其中：
+- $E_{save}$：保存状态的能量
+- $E_{hold}$：保持期间的静态能量
+- $E_{restore}$：恢复状态的能量
+- $t_{sleep}$：睡眠时间
+
+只有当节省的能量大于保存开销时才有意义：
+
+$$E_{saved} = P_{active} \cdot t_{sleep} > E_{retention}$$
 
 ### 14.3.2 保持寄存器架构
 
+**基本保持触发器结构**
+
+保持触发器包含两个存储元件：主触发器（Master FF）和影子锁存器（Shadow Latch）：
+
+```
+          VDD_MAIN (可断电)           VDD_RET (始终供电)
+               │                           │
+         ┌─────┴──────┐             ┌──────┴──────┐
+    D ──→│  主触发器   │────SAVE───→│  影子锁存器  │
+         │   (工作)    │←──RESTORE──│   (保持)    │
+    CLK→│            │             │             │
+         └──────┬─────┘             └─────────────┘
+                ↓
+                Q
+```
+
+工作模式：
+1. **正常模式**：主触发器工作，影子锁存器空闲
+2. **保存模式**：SAVE信号将数据传输到影子锁存器
+3. **睡眠模式**：主电源关断，影子锁存器保持数据
+4. **恢复模式**：RESTORE信号将数据传回主触发器
+
+**保持触发器的设计变体**
+
+1. **球形保持触发器（Balloon Retention FF）**：
+   ```verilog
+   module retention_ff (
+       input  wire d, clk, save, restore,
+       input  wire vdd_main, vdd_ret,
+       output reg  q
+   );
+       reg shadow;  // 使用VDD_RET供电
+       
+       always @(posedge clk)
+           if (!restore) q <= d;
+       
+       always @(posedge save)
+           shadow <= q;
+           
+       always @(posedge restore)
+           q <= shadow;
+   endmodule
+   ```
+
+2. **主从保持触发器**：
+   利用主从结构，从锁存器作为保持元件：
+   ```
+   主锁存器(VDD_MAIN) → 从锁存器(VDD_RET)
+                        ↓
+                     保持元件
+   ```
+
+3. **基于FRAM的非易失触发器**：
+   使用铁电材料实现真正的非易失性，无需持续供电
+
+**保持触发器的开销**
+
+```
+指标          标准FF    保持FF    开销比例
+───────────────────────────────────────
+面积          1.0x      1.5-2x    +50-100%
+延迟          1.0x      1.05x     +5%
+动态功耗      1.0x      1.1x      +10%
+泄漏功耗      1.0x      1.2x      +20%
+```
+
+**选择性替换策略**
+
+不是所有触发器都需要替换为保持触发器：
+
+```python
+def select_retention_registers(design, critical_ratio=0.2):
+    """选择需要保持的寄存器"""
+    # 1. 识别关键路径
+    critical_regs = identify_critical_state(design)
+    
+    # 2. 成本效益分析
+    candidates = []
+    for reg in design.registers:
+        benefit = calc_retention_benefit(reg)
+        cost = calc_retention_cost(reg)
+        if benefit/cost > threshold:
+            candidates.append(reg)
+    
+    # 3. 总量控制
+    num_retention = min(
+        len(candidates),
+        int(len(design.registers) * critical_ratio)
+    )
+    
+    return candidates[:num_retention]
+```
+
 ### 14.3.3 扫描链保存策略
 
+扫描链不仅用于测试，还可以用于状态保存和恢复，特别适合大规模状态保存。
+
+**扫描链基础结构**
+
+```
+正常模式：
+D0→[FF0]→Q0  D1→[FF1]→Q1  D2→[FF2]→Q2  D3→[FF3]→Q3
+
+扫描模式（SCAN_EN=1）：
+SCAN_IN→[FF0]→[FF1]→[FF2]→[FF3]→SCAN_OUT
+```
+
+**用于状态保存的扫描链设计**
+
+1. **专用保存扫描链**：
+   ```
+   工作触发器链：
+   [FF0]─[FF1]─[FF2]─[FF3]─...─[FFn]
+     ↓     ↓     ↓     ↓         ↓
+   保存扫描链：
+   [SR0]─[SR1]─[SR2]─[SR3]─...─[SRn]→外部存储
+   ```
+
+2. **分段扫描链**：
+   将长链分成多个短链，并行操作：
+   ```
+   链1: [FF0-FF255]   → SRAM Bank0
+   链2: [FF256-FF511] → SRAM Bank1
+   链3: [FF512-FF767] → SRAM Bank2
+   链4: [FF768-FF1023]→ SRAM Bank3
+   
+   并行度=4, 保存时间减少4倍
+   ```
+
+**扫描链保存的时序控制**
+
+```
+保存序列：
+CLK:     ┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌
+SCAN_EN: ────┐═══════════════┌──
+SAVE:    ──┐═══════════════════
+         准备  扫出(N周期)   完成
+
+恢复序列：
+CLK:     ┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌┐┌
+SCAN_EN: ────┐═══════════════┌──
+RESTORE: ──┐═══════════════════
+         准备  扫入(N周期)   完成
+```
+
+**压缩技术**
+
+减少保存的数据量：
+
+1. **运行长度编码（RLE）**：
+   ```
+   原始: 00000000111111110000
+   编码: 0x8, 1x8, 0x4
+   压缩比: 20bits → 6 symbols
+   ```
+
+2. **差分编码**：
+   只保存相对于默认值的差异：
+   ```python
+   def differential_save(current_state, default_state):
+       diff_mask = current_state ^ default_state
+       diff_positions = get_bit_positions(diff_mask)
+       return (diff_positions, extract_bits(current_state, diff_mask))
+   ```
+
+3. **哈希签名验证**：
+   ```
+   保存时: signature = hash(state)
+   恢复时: verify(restored_state, signature)
+   ```
+
+**扫描链保存的优缺点**
+
+优点：
+- 复用现有测试基础设施
+- 可保存所有触发器状态
+- 易于实现和验证
+
+缺点：
+- 保存/恢复时间长（N个周期）
+- 需要额外的存储器
+- 功耗开销较大
+
 ### 14.3.4 部分状态保存优化
+
+并非所有状态都需要保存，智能的部分保存策略可以显著减少开销。
+
+**状态重要性分析**
+
+基于静态和动态分析确定状态重要性：
+
+1. **静态分析**：
+   ```python
+   def analyze_state_criticality(rtl_design):
+       critical_states = set()
+       
+       # 架构可见状态
+       critical_states.update(find_arch_registers())
+       
+       # 控制路径状态
+       critical_states.update(find_fsm_registers())
+       
+       # 配置寄存器
+       critical_states.update(find_config_registers())
+       
+       # 跨时钟域同步器
+       critical_states.update(find_cdc_registers())
+       
+       return critical_states
+   ```
+
+2. **动态分析**：
+   基于仿真的活性分析：
+   ```
+   寄存器活性 = 状态改变次数 / 总周期数
+   
+   低活性(<0.01): 可能是配置寄存器，需要保存
+   中活性(0.01-0.5): 选择性保存
+   高活性(>0.5): 临时数据，不需保存
+   ```
+
+**分层保存策略**
+
+```
+第0层（必须保存）：
+├── PC、SP等架构寄存器
+├── 中断控制器状态
+└── 电源管理FSM
+
+第1层（建议保存）：
+├── 配置寄存器
+├── DMA描述符
+└── 定时器计数器
+
+第2层（可选保存）：
+├── 性能计数器
+├── 调试寄存器
+└── 统计信息
+
+第3层（不保存）：
+├── 流水线寄存器
+├── 临时计算结果
+└── 缓存内容
+```
+
+**自适应保存策略**
+
+根据预期睡眠时间动态决定保存范围：
+
+$$\text{保存层数} = \begin{cases}
+0层 & \text{if } t_{sleep} < 10\mu s \\
+0-1层 & \text{if } 10\mu s \leq t_{sleep} < 100\mu s \\
+0-2层 & \text{if } 100\mu s \leq t_{sleep} < 1ms \\
+全部 & \text{if } t_{sleep} \geq 1ms
+\end{cases}$$
+
+**增量保存技术**
+
+只保存自上次保存以来发生变化的状态：
+
+```verilog
+module incremental_save (
+    input clk, save_en,
+    input [31:0] state_vector,
+    output reg [31:0] saved_state,
+    output reg [31:0] dirty_mask
+);
+    always @(posedge clk) begin
+        if (save_en) begin
+            dirty_mask <= dirty_mask & ~(state_vector ^ saved_state);
+            saved_state <= state_vector;
+        end else begin
+            dirty_mask <= dirty_mask | (state_vector ^ saved_state);
+        end
+    end
+endmodule
+```
+
+**AI推理的状态保存优化**
+
+神经网络推理的特殊考虑：
+
+1. **权重不需保存**：推理时权重是只读的
+2. **激活值选择性保存**：只保存无法重算的中间结果
+3. **批处理状态**：批次间可以完全断电
+4. **流水线状态**：可以drain流水线而不保存
+
+实际案例数据（移动AI芯片）：
+- 总触发器数：~500K
+- 保持触发器数：~50K (10%)
+- 状态保存时间：~100μs
+- 状态恢复时间：~50μs
+- 能量开销：~10nJ
+- 睡眠盈亏点：~1ms
 
 ## 14.4 自适应电压调节（AVS）
 
