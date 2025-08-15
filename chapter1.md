@@ -296,6 +296,11 @@ end
 - 前向体偏置（FBB）：提高性能但增加漏电
 - 反向体偏置（RBB）：降低漏电但性能下降
 
+但和工艺有关：
+- 传统 bulk CMOS → 体偏置可用，但调节幅度小
+- FD-SOI → 体偏置特别好用，动态范围大
+- FinFET / GAA → 基本没法用，效果很差
+
 ## 1.5 工业界案例：Apple Neural Engine演进
 
 ### 1.5.1 Neural Engine架构演进
