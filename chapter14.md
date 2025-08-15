@@ -832,13 +832,425 @@ endmodule
 
 ## 14.4 自适应电压调节（AVS）
 
+自适应电压调节（Adaptive Voltage Scaling）是一种闭环控制技术，通过实时监测芯片性能并动态调整供电电压，在保证性能的前提下最小化功耗。与静态电压设定不同，AVS能够补偿工艺偏差、温度变化和老化效应。
+
 ### 14.4.1 AVS基本原理
+
+**传统电压裕量的问题**
+
+传统设计必须考虑最坏情况，导致大量电压裕量：
+
+```
+标称电压 = 1.0V
+├── 工艺偏差裕量：     +100mV (SS corner)
+├── 温度变化裕量：     +50mV  (-40°C to 125°C)
+├── 电压降(IR)裕量：   +30mV
+├── 老化裕量：         +50mV  (10年NBTI/HCI)
+└── 噪声裕量：         +20mV
+    总裕量：           +250mV (25%!)
+```
+
+实际运行时，大部分芯片不需要这些裕量：
+- 95%的芯片是TT或更好
+- 大部分时间温度在25-85°C
+- 老化是渐进的过程
+
+**AVS的核心思想**
+
+AVS通过闭环控制消除不必要的裕量：
+
+```
+                    ┌─────────────┐
+                    │   控制器     │
+                    │  (电压决策)  │
+                    └──────┬──────┘
+                           │ Vdd调节
+                           ▼
+┌──────────┐        ┌─────────────┐        ┌──────────┐
+│  监控器   │◄───────│   芯片核心   │───────►│  负载     │
+│ (性能检测)│        │  (被控对象)  │        │ (应用)    │
+└──────────┘        └─────────────┘        └──────────┘
+     │                                           │
+     └───────────────反馈──────────────────────┘
+```
+
+**AVS的数学模型**
+
+芯片延迟与电压的关系：
+
+$$t_{delay} = \frac{k \cdot V_{dd}}{(V_{dd} - V_{th})^\alpha}$$
+
+其中α ≈ 1.3-2.0，取决于工艺节点。
+
+功耗与电压的关系：
+
+$$P_{dynamic} \propto V_{dd}^2 \cdot f$$
+$$P_{static} \propto V_{dd} \cdot e^{-V_{th}/nkT}$$
+
+AVS的优化目标：
+
+$$\min_{V_{dd}} P_{total}(V_{dd}) \quad \text{s.t.} \quad t_{delay}(V_{dd}) \leq t_{required}$$
+
+**AVS vs DVFS对比**
+
+```
+特性          DVFS                    AVS
+──────────────────────────────────────────────
+控制方式      开环                    闭环
+电压表        预定义离散值            连续可调
+补偿能力      无                      PVT补偿
+实现复杂度    低                      高
+功耗节省      20-30%                  30-50%
+响应时间      快(μs)                  慢(ms)
+```
 
 ### 14.4.2 过程监控器设计
 
+过程监控器（Process Monitor）是AVS系统的"传感器"，用于测量芯片的实际性能。
+
+**关键路径复制（CPR）监控器**
+
+CPR通过复制芯片的关键路径来监测性能：
+
+```
+实际关键路径：
+[FF]──[组合逻辑]──[FF]
+  ↑                  ↑
+ CLK              CLK+Tsetup
+
+CPR监控器：
+[FF]──[复制逻辑]──[FF]──[延迟链]──[检测器]
+  ↑                               ↑
+ CLK                          CLK_delayed
+
+如果检测器捕获正确值 → 电压充足
+如果检测器捕获错误值 → 电压不足
+```
+
+CPR设计考虑：
+1. **路径选择**：选择最能代表芯片性能的路径
+2. **面积开销**：通常复制3-5条关键路径
+3. **相关性**：确保复制路径与实际路径的相关性
+
+**环形振荡器（RO）监控器**
+
+环形振荡器频率直接反映晶体管速度：
+
+```verilog
+module ring_oscillator_monitor (
+    input enable,
+    output reg [15:0] frequency_count
+);
+    // 环形振荡器
+    wire ro_out;
+    (* keep = "true" *) 
+    wire [30:0] ring_chain;
+    
+    assign ring_chain[0] = enable & ~ring_chain[30];
+    genvar i;
+    generate
+        for (i = 0; i < 30; i++) begin
+            assign ring_chain[i+1] = ~ring_chain[i];
+        end
+    endgenerate
+    assign ro_out = ring_chain[30];
+    
+    // 频率计数
+    reg [15:0] counter;
+    always @(posedge ref_clk) begin
+        if (sample_window) begin
+            counter <= counter + ro_out;
+        end else begin
+            frequency_count <= counter;
+            counter <= 0;
+        end
+    end
+endmodule
+```
+
+RO配置策略：
+- **标准RO**：反映典型逻辑延迟
+- **NMOS主导RO**：对NMOS变化敏感
+- **PMOS主导RO**：对PMOS变化敏感
+- **高扇出RO**：反映互连延迟
+
+**时序余量检测器（Slack Detector）**
+
+直接测量实际路径的时序余量：
+
+```
+          建立时间窗口
+              ↓
+    ┌─────────────────┐
+CLK ─┘                 └─
+    
+D   ──────████████────── (数据有效窗口)
+         ↑      ↑
+      早到边界  晚到边界
+      
+检测器在多个相位点采样，确定实际余量
+```
+
+实现方式：
+```verilog
+module slack_detector (
+    input clk, data_in,
+    output [3:0] slack_value
+);
+    // 生成多相位时钟
+    wire [3:0] clk_phases;
+    assign clk_phases[0] = clk;
+    assign #(PERIOD/8) clk_phases[1] = clk;
+    assign #(PERIOD/4) clk_phases[2] = clk;
+    assign #(3*PERIOD/8) clk_phases[3] = clk;
+    
+    // 在不同相位采样
+    reg [3:0] samples;
+    genvar i;
+    generate
+        for (i = 0; i < 4; i++) begin
+            always @(posedge clk_phases[i])
+                samples[i] <= data_in;
+        end
+    endgenerate
+    
+    // 编码余量值
+    assign slack_value = encode_slack(samples);
+endmodule
+```
+
+**温度与老化补偿**
+
+监控器需要区分不同的变化源：
+
+```python
+def analyze_monitor_data(ro_freq, temp_sensor, age_counter):
+    # 基准频率（芯片初始校准值）
+    f_ref = get_calibration_value()
+    
+    # 温度补偿
+    temp_factor = 1 - 0.002 * (temp_sensor - 25)  # -0.2%/°C
+    f_temp_comp = ro_freq / temp_factor
+    
+    # 老化补偿（基于运行时间）
+    age_factor = 1 - 0.01 * log10(age_counter/1000)  # 对数老化模型
+    f_age_comp = f_temp_comp / age_factor
+    
+    # 工艺偏差 = 补偿后频率与参考值的比
+    process_factor = f_age_comp / f_ref
+    
+    return process_factor
+```
+
 ### 14.4.3 闭环控制系统
 
+AVS控制器根据监控器反馈调节电压，需要平衡响应速度和稳定性。
+
+**PID控制器设计**
+
+经典PID控制适用于AVS：
+
+$$V_{dd}(t) = V_{nominal} + K_p \cdot e(t) + K_i \int e(t)dt + K_d \frac{de(t)}{dt}$$
+
+其中误差信号：
+$$e(t) = f_{target} - f_{measured}$$
+
+数字实现：
+```verilog
+module avs_pid_controller #(
+    parameter KP = 10,
+    parameter KI = 2,
+    parameter KD = 5
+)(
+    input clk, rst,
+    input [15:0] target_freq,
+    input [15:0] measured_freq,
+    output reg [7:0] voltage_code
+);
+    // 误差计算
+    wire signed [16:0] error = target_freq - measured_freq;
+    
+    // 积分项
+    reg signed [23:0] integral;
+    always @(posedge clk) begin
+        if (rst) integral <= 0;
+        else integral <= integral + error;
+    end
+    
+    // 微分项
+    reg signed [16:0] prev_error;
+    wire signed [16:0] derivative = error - prev_error;
+    always @(posedge clk) prev_error <= error;
+    
+    // PID输出
+    wire signed [23:0] pid_out = 
+        (KP * error) + 
+        (KI * integral[23:8]) + 
+        (KD * derivative);
+    
+    // 输出限幅和转换
+    always @(posedge clk) begin
+        if (rst)
+            voltage_code <= 8'h80;  // 中间值
+        else if (pid_out > 127)
+            voltage_code <= 8'hFF;  // 最大值
+        else if (pid_out < -128)
+            voltage_code <= 8'h00;  // 最小值
+        else
+            voltage_code <= 8'h80 + pid_out[7:0];
+    end
+endmodule
+```
+
+**稳定性分析**
+
+AVS系统的稳定性取决于控制环路的相位裕度：
+
+```
+开环传递函数：
+           K(s)·G(s)
+H(s) = ─────────────
+         1 + K(s)·G(s)
+
+其中：
+K(s) = 控制器传递函数
+G(s) = 被控对象(芯片)传递函数
+
+稳定条件：
+1. 增益交点处相位裕度 > 45°
+2. 相位交点处增益裕度 > 6dB
+```
+
+**防振荡机制**
+
+1. **死区控制**：
+   ```verilog
+   if (abs(error) < DEADBAND) begin
+       voltage_adjust = 0;  // 在死区内不调节
+   end
+   ```
+
+2. **速率限制**：
+   ```verilog
+   // 限制电压变化速率
+   if (voltage_change > MAX_STEP) begin
+       voltage_change = MAX_STEP;
+   end
+   ```
+
+3. **滞回控制**：
+   ```
+   电压增加阈值 ──────┐
+                     │ ┌──── 工作区
+   目标值     ──────┼─┤
+                     │ └────
+   电压降低阈值 ──────┘
+   ```
+
+**多域AVS协调**
+
+当芯片有多个电压域时，需要协调控制：
+
+```python
+class MultiDomainAVS:
+    def __init__(self, domains):
+        self.domains = domains
+        self.constraints = self.build_constraints()
+    
+    def update_voltages(self):
+        for domain in self.domains:
+            # 独立域优化
+            target_v = domain.compute_optimal_voltage()
+            
+            # 考虑域间约束
+            for constraint in self.constraints[domain]:
+                if constraint.type == 'level_shifter':
+                    # 电平转换器约束
+                    max_delta = 0.3  # 300mV最大压差
+                    neighbor_v = constraint.neighbor.voltage
+                    target_v = clip(target_v, 
+                                   neighbor_v - max_delta,
+                                   neighbor_v + max_delta)
+                
+                elif constraint.type == 'shared_power':
+                    # 共享电源约束
+                    target_v = max(target_v, 
+                                  constraint.min_required)
+            
+            domain.set_voltage(target_v)
+```
+
 ### 14.4.4 AVS与DVFS的协同
+
+AVS和DVFS可以协同工作，实现更优的能效。
+
+**分层控制架构**
+
+```
+应用层    ：性能需求 → DVFS粗调（选择工作点）
+          ：    ↓
+控制层    ：[DVFS控制器] → 频率/电压工作点
+          ：    ↓
+物理层    ：[AVS控制器] → 电压微调（补偿PVT）
+          ：    ↓
+硬件层    ：[VRM + PLL] → 实际Vdd和Fclk
+```
+
+**联合优化策略**
+
+1. **DVFS设定工作点**：
+   根据性能需求选择(F, V)对
+
+2. **AVS优化电压**：
+   在DVFS设定的频率下，找到最小可工作电压
+
+3. **协同决策流程**：
+   ```python
+   def joint_dvfs_avs_control(perf_requirement):
+       # DVFS: 选择满足性能的最低频率
+       freq = dvfs_select_frequency(perf_requirement)
+       
+       # 获取该频率的标称电压
+       nominal_v = dvfs_voltage_table[freq]
+       
+       # AVS: 从标称电压开始优化
+       optimal_v = nominal_v
+       while avs_monitor.timing_ok():
+           optimal_v -= VOLTAGE_STEP
+       optimal_v += VOLTAGE_STEP  # 恢复到安全值
+       
+       # 应用优化后的工作点
+       set_frequency(freq)
+       set_voltage(optimal_v)
+       
+       return (freq, optimal_v)
+   ```
+
+**切换序列优化**
+
+DVFS和AVS切换需要精心设计的时序：
+
+```
+频率增加序列：
+1. AVS将电压提升到新频率所需值
+2. 等待电压稳定（~10μs）
+3. DVFS增加频率
+4. AVS微调优化电压
+
+频率降低序列：
+1. DVFS降低频率
+2. AVS立即开始降压
+3. 逐步优化到新的最低电压
+```
+
+**实际效果数据**
+
+在28nm移动处理器上的测量结果：
+- 纯DVFS：30%功耗降低
+- 纯AVS：25%功耗降低
+- DVFS+AVS联合：45%功耗降低
+- 额外面积开销：<1%
+- 控制器功耗：<0.1%总功耗
 
 ## 14.5 工业界案例：Intel Movidius VPU
 
