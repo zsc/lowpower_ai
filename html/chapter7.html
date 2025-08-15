@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第7章：数据流架构</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">低功耗AI推理芯片设计教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：低功耗AI芯片概述</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：神经网络压缩基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：稀疏化与结构化稀疏</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：高效卷积算法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：Transformer的低功耗实现</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：近似计算技术</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：数据流架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：存储层次优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：数字存内计算架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模拟计算低功耗电路设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：模拟存内计算架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：异步电路设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：多电压域设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：时钟与电源管理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：低功耗物理设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：EDA工具链与功耗优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：布局布线的功耗优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第18章：2.5D/3D封装技术</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第19章：封装级热管理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第20章：电源完整性设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第21章：可穿戴设备AI芯片</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter22.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第22章：CMOS图像传感器低功耗设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter23.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第23章：智能安防芯片设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter24.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第24章：自动驾驶推理芯片</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter25.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第25章：具身智能处理器</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter26.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第26章：软硬件协同优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter27.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第27章：基准测试与能效评估</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter28.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第28章：未来趋势与展望</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="7">第7章：数据流架构</h1>
+<p>数据流架构是低功耗AI芯片设计的核心，它决定了数据在计算单元间的移动方式和计算的并行度。本章深入探讨脉动阵列、空间计算等经典数据流架构，分析数据重用策略对功耗的影响，并介绍片上网络设计的关键技术。通过Google TPU等工业案例，读者将理解如何设计高能效的数据流架构，实现计算与数据传输的最优平衡。</p>
+<h2 id="71">7.1 脉动阵列原理</h2>
+<p>脉动阵列（Systolic Array）是一种规则的处理单元阵列，数据像心脏泵血一样有节奏地在阵列中流动。每个处理单元（PE）执行简单的操作，并将结果传递给相邻单元，实现高度并行的计算。</p>
+<h3 id="711">7.1.1 基本概念与优势</h3>
+<p>脉动阵列的核心思想是通过规则的数据流动模式最大化数据重用，减少对外部存储器的访问。其主要优势包括：</p>
+<ol>
+<li><strong>高数据重用率</strong>：每个数据在阵列中被多个PE使用，减少内存带宽需求</li>
+<li><strong>规则的互连结构</strong>：只需要近邻连接，降低布线复杂度和功耗</li>
+<li><strong>高计算密度</strong>：简单的PE设计允许更多计算单元集成</li>
+<li><strong>可预测的延迟</strong>：数据流动模式固定，便于流水线设计</li>
+</ol>
+<h3 id="712">7.1.2 矩阵乘法的脉动实现</h3>
+<p>以矩阵乘法 $C = A \times B$ 为例，其中 $A$ 是 $M \times K$ 矩阵，$B$ 是 $K \times N$ 矩阵。输出固定（Output Stationary）脉动阵列的工作原理如下：</p>
+<div class="codehilite"><pre><span></span><code>     b₀₀  b₀₁  b₀₂
+      ↓    ↓    ↓
+    ┌────┬────┬────┐
+a₀₀→│PE₀₀│PE₀₁│PE₀₂│
+    ├────┼────┼────┤
+a₁₀→│PE₁₀│PE₁₁│PE₁₂│
+    ├────┼────┼────┤
+a₂₀→│PE₂₀│PE₂₁│PE₂₂│
+    └────┴────┴────┘
+</code></pre></div>
+
+<p>每个PE执行乘累加操作：
+$$c_{ij} = \sum_{k=0}^{K-1} a_{ik} \cdot b_{kj}$$
+数据流动遵循以下规则：</p>
+<ul>
+<li>A矩阵的行从左向右流动</li>
+<li>B矩阵的列从上向下流动</li>
+<li>每个PE保存部分和，最终得到C矩阵的一个元素</li>
+</ul>
+<h3 id="713">7.1.3 功耗分析模型</h3>
+<p>脉动阵列的总功耗可以分解为：
+$$P_{total} = P_{compute} + P_{local} + P_{global}$$
+其中：</p>
+<ul>
+<li>$P_{compute}$：PE内部计算功耗</li>
+<li>$P_{local}$：PE间数据传输功耗</li>
+<li>$P_{global}$：全局数据输入/输出功耗</li>
+</ul>
+<p>对于 $N \times N$ 的脉动阵列执行 $M \times K \times N$ 的矩阵乘法：
+$$P_{compute} = N^2 \cdot E_{MAC} \cdot f$$
+其中 $E_{MAC}$ 是单次乘累加能耗，$f$ 是工作频率。</p>
+<p>数据传输功耗取决于数据重用度：
+$$P_{local} = 2N^2 \cdot E_{wire} \cdot f$$
+$$P_{global} = \frac{MKN}{N^2} \cdot E_{mem} \cdot f$$</p>
+<h3 id="714">7.1.4 不同类型的脉动阵列</h3>
+<p>根据数据流动和固定模式，脉动阵列可分为：</p>
+<ol>
+<li>
+<p><strong>权重固定（Weight Stationary, WS）</strong>
+   - 权重预加载到PE中不移动
+   - 适合批处理推理，权重重用率高
+   - 功耗优势：减少权重读取能耗</p>
+</li>
+<li>
+<p><strong>输出固定（Output Stationary, OS）</strong>
+   - 部分和固定在PE中累加
+   - 适合大矩阵乘法
+   - 功耗优势：减少部分和的移动</p>
+</li>
+<li>
+<p><strong>行固定（Row Stationary, RS）</strong>
+   - 输入行和权重行映射到同一行PE
+   - 灵活支持不同卷积核大小
+   - 功耗优势：最大化所有数据类型的重用</p>
+</li>
+</ol>
+<h3 id="715">7.1.5 脉动阵列的扩展性</h3>
+<p>为支持不同规模的计算，脉动阵列需要考虑：</p>
+<p><strong>时间复用</strong>：当矩阵维度超过阵列大小时，通过分块计算：</p>
+<div class="codehilite"><pre><span></span><code>对于 M×K×N 的矩阵乘法，阵列大小为 P×P：
+
+- 时间步数：⌈M/P⌉ × ⌈K/P⌉ × ⌈N/P⌉
+- 利用率：min(M,P) × min(N,P) / P²
+</code></pre></div>
+
+<p><strong>空间分割</strong>：将大阵列分割为多个小阵列并行计算，需要考虑：</p>
+<ul>
+<li>数据分配策略</li>
+<li>同步开销</li>
+<li>互连网络设计</li>
+</ul>
+<h2 id="72">7.2 空间计算架构</h2>
+<p>空间计算架构将计算映射到物理空间上的处理单元，每个单元执行特定操作，数据在单元间流动完成整体计算。与时间复用的处理器不同，空间架构通过并行化和专用化实现高能效。</p>
+<h3 id="721">7.2.1 空间架构的设计原则</h3>
+<p>空间计算的核心原则：</p>
+<ol>
+<li><strong>计算即布线</strong>：数据流路径即是算法结构</li>
+<li><strong>最小化数据移动</strong>：就近计算，减少长距离传输</li>
+<li><strong>流水线并行</strong>：不同计算阶段同时执行</li>
+<li><strong>定制化数据通路</strong>：根据算法特点优化连接</li>
+</ol>
+<h3 id="722-cgra">7.2.2 粗粒度可重构阵列（CGRA）</h3>
+<p>CGRA是空间计算的典型代表，由可编程处理单元（PE）和可配置互连网络组成：</p>
+<div class="codehilite"><pre><span></span><code>     ┌────┐  ┌────┐  ┌────┐
+     │ PE │──│ PE │──│ PE │
+     └──┬─┘  └──┬─┘  └──┬─┘
+        │       │       │
+     ┌──┴─┐  ┌──┴─┐  ┌──┴─┐
+     │ PE │──│ PE │──│ PE │
+     └──┬─┘  └──┬─┘  └──┬─┘
+        │       │       │
+     ┌──┴─┐  ┌──┴─┐  ┌──┴─┐
+     │ PE │──│ PE │──│ PE │
+     └────┘  └────┘  └────┘
+</code></pre></div>
+
+<p>每个PE包含：</p>
+<ul>
+<li>ALU：执行算术逻辑运算</li>
+<li>寄存器文件：本地数据存储</li>
+<li>路由器：数据转发</li>
+</ul>
+<p>功耗优化策略：</p>
+<ul>
+<li><strong>静态配置</strong>：减少动态重配置开销</li>
+<li><strong>邻近通信</strong>：优先使用短距离连接</li>
+<li><strong>时钟门控</strong>：空闲PE自动关闭</li>
+</ul>
+<h3 id="723">7.2.3 数据流图映射</h3>
+<p>将神经网络映射到空间架构需要解决：</p>
+<ol>
+<li><strong>图分割问题</strong>
+将大的计算图分割为可映射到硬件的子图：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>最小化目标函数：
+E = α·Ecomp + β·Ecomm + γ·Emem
+
+Ecomp：计算能耗
+Ecomm：通信能耗  
+Emem：存储访问能耗
+</code></pre></div>
+
+<ol start="2">
+<li><strong>调度优化</strong>
+确定操作在PE上的执行顺序：</li>
+</ol>
+<ul>
+<li>最小化关键路径延迟</li>
+<li>平衡PE利用率</li>
+<li>减少数据传输冲突</li>
+</ul>
+<ol start="3">
+<li><strong>布局布线</strong>
+将操作映射到具体PE，确定数据路由：</li>
+</ol>
+<ul>
+<li>最小化互连距离</li>
+<li>避免路由拥塞</li>
+<li>考虑时序约束</li>
+</ul>
+<h3 id="724">7.2.4 层次化空间架构</h3>
+<p>现代AI芯片采用多级空间架构：</p>
+<div class="codehilite"><pre><span></span><code>芯片级
+├── Cluster级（多个Core）
+│   ├── Core级（多个PE阵列）
+│   │   ├── PE阵列（脉动阵列/CGRA）
+│   │   └── 本地存储（L1 Cache）
+│   └── 共享存储（L2 Cache）
+└── 全局存储（L3 Cache/HBM）
+</code></pre></div>
+
+<p>各层次的功耗特性：</p>
+<ul>
+<li>PE内部：~0.5 pJ/op（INT8 MAC）</li>
+<li>PE间传输：~2 pJ/byte</li>
+<li>Core间传输：~10 pJ/byte</li>
+<li>Cluster间传输：~50 pJ/byte</li>
+<li>片外DRAM：~100 pJ/byte</li>
+</ul>
+<h3 id="725">7.2.5 动态可重构技术</h3>
+<p>支持运行时重配置以适应不同工作负载：</p>
+<p><strong>部分重配置</strong></p>
+<ul>
+<li>只更新部分PE的功能</li>
+<li>减少配置时间和功耗</li>
+<li>支持流水线式重配置</li>
+</ul>
+<p><strong>上下文切换</strong></p>
+<ul>
+<li>预存储多套配置</li>
+<li>快速切换计算模式</li>
+<li>典型切换时间：&lt;100 cycles</li>
+</ul>
+<p><strong>自适应映射</strong>
+根据运行时特征动态调整：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="n">sparsity</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">):</span>
+    <span class="n">use_sparse_dataflow</span><span class="p">()</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">use_dense_dataflow</span><span class="p">()</span>
+</code></pre></div>
+
+<h2 id="73">7.3 数据重用与片上缓存层次</h2>
+<p>数据移动是AI芯片功耗的主要来源，优化数据重用和缓存层次设计对降低功耗至关重要。本节分析不同的数据重用模式及其对缓存设计的影响。</p>
+<h3 id="731">7.3.1 数据重用分类</h3>
+<p>神经网络计算中存在三种数据重用：</p>
+<ol>
+<li>
+<p><strong>权重重用（Weight Reuse）</strong>
+- 同一权重用于多个输入样本
+- 批处理推理时重用度高
+- 缓存需求：$O(K \times C \times R \times S)$</p>
+</li>
+<li>
+<p><strong>输入重用（Input Reuse）</strong>
+- 卷积窗口滑动时的重叠
+- 重用度取决于stride和kernel size
+- 缓存需求：$O(H \times W \times C)$</p>
+</li>
+<li>
+<p><strong>部分和重用（Partial Sum Reuse）</strong>
+- 累加中间结果
+- 减少写回次数
+- 缓存需求：$O(H' \times W' \times K)$</p>
+</li>
+</ol>
+<h3 id="732">7.3.2 循环嵌套优化</h3>
+<p>通过调整循环顺序最大化数据局部性：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 原始循环顺序</span>
+<span class="k">for</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="o">&lt;</span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="o">++</span><span class="p">)</span><span class="w">      </span><span class="c1">// batch</span>
+<span class="w">  </span><span class="k">for</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">&lt;</span><span class="n">K</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w">    </span><span class="c1">// output channel</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">h</span><span class="o">&lt;</span><span class="n">H</span><span class="p">;</span><span class="w"> </span><span class="n">h</span><span class="o">++</span><span class="p">)</span><span class="w">  </span><span class="c1">// height</span>
+<span class="w">      </span><span class="k">for</span><span class="p">(</span><span class="n">w</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">w</span><span class="o">&lt;</span><span class="n">W</span><span class="p">;</span><span class="w"> </span><span class="n">w</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="c1">// width</span>
+<span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="n">c</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">c</span><span class="o">&lt;</span><span class="n">C</span><span class="p">;</span><span class="w"> </span><span class="n">c</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="c1">// input channel</span>
+<span class="w">          </span><span class="k">for</span><span class="p">(</span><span class="n">r</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">r</span><span class="o">&lt;</span><span class="n">R</span><span class="p">;</span><span class="w"> </span><span class="n">r</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="c1">// kernel height</span>
+<span class="w">            </span><span class="k">for</span><span class="p">(</span><span class="n">s</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">s</span><span class="o">&lt;</span><span class="n">S</span><span class="p">;</span><span class="w"> </span><span class="n">s</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="c1">// kernel width</span>
+<span class="w">              </span><span class="n">out</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">k</span><span class="p">][</span><span class="n">h</span><span class="p">][</span><span class="n">w</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>
+<span class="w">                </span><span class="n">in</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">c</span><span class="p">][</span><span class="n">h</span><span class="o">+</span><span class="n">r</span><span class="p">][</span><span class="n">w</span><span class="o">+</span><span class="n">s</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">weight</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">c</span><span class="p">][</span><span class="n">r</span><span class="p">][</span><span class="n">s</span><span class="p">];</span>
+</code></pre></div>
+
+<p>不同循环顺序的功耗影响：</p>
+<ul>
+<li><strong>输出通道优先</strong>：最大化权重重用</li>
+<li><strong>输入通道优先</strong>：最大化输入重用</li>
+<li><strong>空间维度优先</strong>：最大化部分和重用</li>
+</ul>
+<h3 id="733">7.3.3 缓存层次设计</h3>
+<p>典型的三级缓存架构：</p>
+<div class="codehilite"><pre><span></span><code>寄存器文件 (RF)
+├── 容量：1-4 KB
+├── 访问能耗：~1 pJ
+└── 带宽：&gt;1 TB/s
+
+L1缓存 (私有)
+├── 容量：16-64 KB
+├── 访问能耗：~10 pJ
+└── 带宽：100-500 GB/s
+
+L2缓存 (共享)
+├── 容量：256 KB-2 MB
+├── 访问能耗：~50 pJ
+└── 带宽：50-200 GB/s
+
+片外DRAM
+├── 容量：GB级
+├── 访问能耗：~1000 pJ
+└── 带宽：10-100 GB/s
+</code></pre></div>
+
+<h3 id="734">7.3.4 数据编排策略</h3>
+<p><strong>循环分块（Loop Tiling）</strong>
+将大循环分解为嵌套的小循环：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="ss">(</span><span class="nv">ko</span><span class="o">=</span><span class="mi">0</span><span class="c1">; ko&lt;K; ko+=Kt)    // outer loop</span>
+<span class="w">  </span><span class="k">for</span><span class="ss">(</span><span class="nv">ho</span><span class="o">=</span><span class="mi">0</span><span class="c1">; ho&lt;H; ho+=Ht)</span>
+<span class="w">    </span><span class="k">for</span><span class="ss">(</span><span class="nv">ki</span><span class="o">=</span><span class="nv">ko</span><span class="c1">; ki&lt;min(ko+Kt,K); ki++)  // inner loop</span>
+<span class="w">      </span><span class="k">for</span><span class="ss">(</span><span class="nv">hi</span><span class="o">=</span><span class="nv">ho</span><span class="c1">; hi&lt;min(ho+Ht,H); hi++)</span>
+<span class="w">        </span><span class="o">//</span><span class="w"> </span><span class="nv">computation</span>
+</code></pre></div>
+
+<p>分块大小优化：
+$$Kt \times Ht \times Wt \leq L1_size$$
+<strong>双缓冲（Double Buffering）</strong>
+隐藏数据传输延迟：</p>
+<div class="codehilite"><pre><span></span><code>Buffer A: 计算当前块
+Buffer B: 预取下一块
+每次迭代交换A和B
+</code></pre></div>
+
+<p>功耗收益：</p>
+<ul>
+<li>减少空闲等待</li>
+<li>提高计算单元利用率</li>
+<li>典型节省20-30%功耗</li>
+</ul>
+<h3 id="735">7.3.5 自适应缓存管理</h3>
+<p><strong>动态缓存分区</strong>
+根据工作负载调整缓存分配：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">layer_type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nx">CONV</span><span class="p">):</span>
+<span class="w">    </span><span class="nx">allocate_more_for_weights</span><span class="p">()</span>
+<span class="nx">elif</span><span class="w"> </span><span class="p">(</span><span class="nx">layer_type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nx">FC</span><span class="p">):</span>
+<span class="w">    </span><span class="nx">allocate_more_for_activations</span><span class="p">()</span>
+</code></pre></div>
+
+<p><strong>旁路机制</strong>
+跳过缓存直接访问下一级：</p>
+<ul>
+<li>流式数据不缓存</li>
+<li>减少缓存污染</li>
+<li>降低无效缓存功耗</li>
+</ul>
+<p><strong>压缩缓存</strong>
+在缓存中存储压缩数据：</p>
+<ul>
+<li>零值压缩：跳过零值存储</li>
+<li>差分编码：存储相邻值差异</li>
+<li>典型压缩率：2-4倍</li>
+</ul>
+<h2 id="74-network-on-chip">7.4 Network-on-Chip设计</h2>
+<p>片上网络（NoC）是连接多个处理核心和存储单元的通信基础设施。高效的NoC设计对于降低数据传输功耗和提高系统性能至关重要。</p>
+<h3 id="741-noc">7.4.1 NoC拓扑结构</h3>
+<ol>
+<li><strong>网格（Mesh）拓扑</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>┌─┬─┬─┬─┐
+├─┼─┼─┼─┤
+├─┼─┼─┼─┤
+└─┴─┴─┴─┘
+</code></pre></div>
+
+<ul>
+<li>规则结构，易于布局</li>
+<li>平均跳数：$O(\sqrt{N})$</li>
+<li>功耗特性：局部通信高效</li>
+</ul>
+<ol start="2">
+<li><strong>环形（Ring）拓扑</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>○──○──○──○
+│        │
+○──○──○──○
+</code></pre></div>
+
+<ul>
+<li>简单的路由逻辑</li>
+<li>平均跳数：$O(N)$</li>
+<li>适合流水线数据流</li>
+</ul>
+<ol start="3">
+<li><strong>树形（Tree）拓扑</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>      ○
+    ╱   ╲
+   ○     ○
+  ╱ ╲   ╱ ╲
+ ○   ○ ○   ○
+</code></pre></div>
+
+<ul>
+<li>层次化通信</li>
+<li>根节点可能成为瓶颈</li>
+<li>适合汇聚型通信模式</li>
+</ul>
+<h3 id="742">7.4.2 路由算法与功耗</h3>
+<p><strong>维序路由（Dimension-Order Routing）</strong></p>
+<ul>
+<li>先X方向后Y方向</li>
+<li>无死锁保证</li>
+<li>硬件实现简单</li>
+</ul>
+<p>路由功耗模型：
+$$E_{route} = E_{switch} \times hops + E_{link} \times distance$$
+其中：</p>
+<ul>
+<li>$E_{switch}$：路由器开关能耗（~5 pJ）</li>
+<li>$E_{link}$：链路传输能耗（~2 pJ/mm）</li>
+<li>$hops$：路由跳数</li>
+<li>$distance$：物理距离</li>
+</ul>
+<p><strong>自适应路由</strong>
+根据网络拥塞动态选择路径：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">congestion</span><span class="o">[</span><span class="n">X_path</span><span class="o">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">)</span><span class="err">:</span>
+<span class="w">    </span><span class="n">use_Y_first_routing</span><span class="p">()</span>
+<span class="k">else</span><span class="err">:</span>
+<span class="w">    </span><span class="n">use_X_first_routing</span><span class="p">()</span>
+</code></pre></div>
+
+<h3 id="743">7.4.3 流控制机制</h3>
+<p><strong>虚拟通道（Virtual Channel）</strong></p>
+<ul>
+<li>共享物理链路</li>
+<li>减少头阻塞</li>
+<li>功耗开销：额外的缓冲和仲裁</li>
+</ul>
+<p><strong>信用流控（Credit-Based Flow Control）</strong></p>
+<div class="codehilite"><pre><span></span><code>发送方维护信用计数器
+接收方返回信用
+无信用时停止发送
+</code></pre></div>
+
+<p>功耗优化：</p>
+<ul>
+<li>减少缓冲区大小</li>
+<li>动态调整虚拟通道数</li>
+<li>早期信用返回</li>
+</ul>
+<h3 id="744-noc">7.4.4 低功耗NoC技术</h3>
+<ol>
+<li><strong>动态电压频率调节（DVFS）</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>低负载：降低电压和频率
+高负载：提高性能
+功耗节省：30-50%
+</code></pre></div>
+
+<ol start="2">
+<li>
+<p><strong>电源门控</strong>
+- 空闲路由器关闭
+- 唤醒延迟：10-20 cycles
+- 需要旁路机制</p>
+</li>
+<li>
+<p><strong>数据编码</strong>
+减少链路切换活动：</p>
+</li>
+</ol>
+<ul>
+<li>总线反转编码</li>
+<li>格雷码编码</li>
+<li>过渡编码</li>
+</ul>
+<h3 id="745-noc">7.4.5 NoC仿真与优化</h3>
+<p>性能功耗评估指标：</p>
+<div class="codehilite"><pre><span></span><code>延迟 = 头部延迟 + 序列化延迟 + 传输延迟
+吞吐量 = 注入率 × 包大小
+功耗效率 = 吞吐量 / 功耗
+</code></pre></div>
+
+<p>优化目标函数：
+$$minimize: α \cdot Latency + β \cdot Power + γ \cdot Area$$
+约束条件：</p>
+<ul>
+<li>带宽需求满足</li>
+<li>延迟上界</li>
+<li>热设计功耗</li>
+</ul>
+<h2 id="75-google-tpuv4">7.5 工业界案例：Google TPUv4的脉动阵列</h2>
+<p>Google TPUv4代表了脉动阵列在工业界的成功应用，其设计在功耗效率和计算性能之间达到了优秀的平衡。本节深入分析TPUv4的架构特点和功耗优化技术。</p>
+<h3 id="751-tpuv4">7.5.1 TPUv4整体架构</h3>
+<p>TPUv4采用双芯片封装，每个芯片包含：</p>
+<ul>
+<li>4个TensorCore（张量核心）</li>
+<li>128×128 MXU（矩阵乘法单元）</li>
+<li>HBM2e高带宽内存</li>
+<li>片间互连接口</li>
+</ul>
+<p>关键规格：</p>
+<div class="codehilite"><pre><span></span><code>峰值性能：275 TFLOPS (BF16)
+内存带宽：1.2 TB/s
+TDP：170W
+能效：1.6 TFLOPS/W
+</code></pre></div>
+
+<h3 id="752-mxu">7.5.2 MXU脉动阵列设计</h3>
+<p>TPUv4的MXU采用二维脉动阵列：</p>
+<div class="codehilite"><pre><span></span><code>          128 列
+     ┌─────────────┐
+   1 │ ○ ○ ○ ... ○ │
+   2 │ ○ ○ ○ ... ○ │
+ 128 │ ○ ○ ○ ... ○ │
+行   │ : : : ... : │
+     │ ○ ○ ○ ... ○ │
+     └─────────────┘
+
+○ = MAC单元（BF16/INT8）
+</code></pre></div>
+
+<p><strong>数据流特点</strong>：</p>
+<ol>
+<li><strong>权重固定模式</strong>：权重预加载到PE，减少重复读取</li>
+<li><strong>双缓冲设计</strong>：计算与数据加载并行</li>
+<li><strong>可变精度</strong>：支持BF16/FP32/INT8混合计算</li>
+</ol>
+<p><strong>功耗优化策略</strong>：</p>
+<ul>
+<li>本地权重存储：每个MAC单元配置寄存器</li>
+<li>流水线深度优化：平衡延迟和吞吐量</li>
+<li>动态精度切换：根据层类型选择精度</li>
+</ul>
+<h3 id="753">7.5.3 存储层次与数据流</h3>
+<p>TPUv4的存储层次：</p>
+<div class="codehilite"><pre><span></span><code>HBM2e (32GB)
+    ↓ 1.2 TB/s
+L3 Unified Buffer (96MB)
+    ↓ 4 TB/s
+L2 Vector Memory (16MB×4)
+    ↓ 16 TB/s
+L1 Accumulator (4MB×4)
+    ↓ 64 TB/s
+MXU Registers
+</code></pre></div>
+
+<p><strong>数据编排优化</strong>：</p>
+<ol>
+<li><strong>权重驻留</strong>：常用权重保持在L2</li>
+<li><strong>激活值流式处理</strong>：减少存储需求</li>
+<li><strong>输出累加</strong>：部分和在片上完成</li>
+</ol>
+<h3 id="754">7.5.4 稀疏性支持</h3>
+<p>TPUv4引入结构化稀疏支持：</p>
+<p><strong>2:4稀疏模式</strong></p>
+<div class="codehilite"><pre><span></span><code>原始权重：[0.1, 0.8, 0.0, 0.3]
+稀疏表示：[0.0, 0.8, 0.0, 0.3] + 索引[0,1,0,1]
+</code></pre></div>
+
+<p>功耗节省：</p>
+<ul>
+<li>计算跳过：减少50% MAC操作</li>
+<li>存储压缩：减少内存带宽</li>
+<li>实测节省：30-40%总功耗</li>
+</ul>
+<h3 id="755">7.5.5 系统级优化</h3>
+<ol>
+<li>
+<p><strong>编译器协同</strong>
+- XLA编译器进行图优化
+- 算子融合减少中间结果存储
+- 静态内存分配避免运行时开销</p>
+</li>
+<li>
+<p><strong>批处理优化</strong></p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 动态批大小调整</span>
+<span class="k">if</span> <span class="n">latency_critical</span><span class="p">:</span>
+    <span class="n">batch_size</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># 低延迟</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">batch_size</span> <span class="o">=</span> <span class="mi">128</span>  <span class="c1"># 高吞吐</span>
+</code></pre></div>
+
+<ol start="3">
+<li><strong>多芯片并行</strong>
+- 数据并行：不同批次分配到不同芯片
+- 模型并行：大模型跨芯片分割
+- 流水线并行：层间流水线执行</li>
+</ol>
+<h3 id="756">7.5.6 实测性能分析</h3>
+<p>在典型工作负载下的功耗分布：</p>
+<div class="codehilite"><pre><span></span><code>MXU计算：      45% (76.5W)
+HBM访问：      25% (42.5W)
+片上传输：     15% (25.5W)
+控制逻辑：     10% (17W)
+泄漏功耗：     5%  (8.5W)
+</code></pre></div>
+
+<p>优化效果对比（相对于TPUv3）：</p>
+<ul>
+<li>性能提升：2.7×</li>
+<li>功耗增加：1.3×</li>
+<li>能效提升：2.1×</li>
+</ul>
+<h2 id="76-cgra">7.6 高级话题：可重构数据流与CGRA优化</h2>
+<p>可重构数据流架构通过动态调整计算和互连模式，适应不同的工作负载特征，实现更高的能效。本节探讨先进的CGRA优化技术。</p>
+<h3 id="761">7.6.1 自适应数据流架构</h3>
+<p><strong>动态数据流切换</strong></p>
+<p>根据层类型和数据特征选择最优数据流：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">select_dataflow</span><span class="p">(</span><span class="n">layer_config</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">layer_config</span><span class="o">.</span><span class="n">is_depthwise</span><span class="p">():</span>
+        <span class="k">return</span> <span class="s2">&quot;weight_stationary&quot;</span>  <span class="c1"># DW卷积权重少</span>
+    <span class="k">elif</span> <span class="n">layer_config</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">&gt;</span> <span class="mi">32</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;output_stationary&quot;</span>  <span class="c1"># 大批次重用激活值</span>
+    <span class="k">elif</span> <span class="n">layer_config</span><span class="o">.</span><span class="n">has_residual</span><span class="p">():</span>
+        <span class="k">return</span> <span class="s2">&quot;row_stationary&quot;</span>     <span class="c1"># 残差连接优化</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">&quot;hybrid_dataflow&quot;</span>     <span class="c1"># 混合模式</span>
+</code></pre></div>
+
+<p><strong>运行时重配置开销</strong></p>
+<p>配置切换的功耗模型：
+$$E_{reconfig} = N_{PE} \times (E_{context} + E_{route})$$
+其中：</p>
+<ul>
+<li>$N_{PE}$：需要重配置的PE数量</li>
+<li>$E_{context}$：上下文切换能耗（~100 pJ）</li>
+<li>$E_{route}$：路由表更新能耗（~50 pJ）</li>
+</ul>
+<h3 id="762-cgra">7.6.2 层次化CGRA设计</h3>
+<p><strong>多粒度处理单元</strong></p>
+<div class="codehilite"><pre><span></span><code>Cluster级（粗粒度）
+├── 矩阵运算单元（16×16 MAC）
+├── 向量处理单元（SIMD）
+└── 标量处理单元
+
+Tile级（中粒度）
+├── 4×4 MAC阵列
+├── 本地存储器
+└── 可编程互连
+
+PE级（细粒度）
+├── ALU
+├── 寄存器文件
+└── 路由器
+</code></pre></div>
+
+<p>不同粒度的功耗权衡：</p>
+<ul>
+<li>粗粒度：高能效但灵活性低</li>
+<li>细粒度：灵活但控制开销大</li>
+<li>混合粒度：平衡效率和灵活性</li>
+</ul>
+<h3 id="763">7.6.3 编译器驱动的优化</h3>
+<p><strong>静态分析与映射</strong></p>
+<p>编译时确定最优映射策略：</p>
+<ol>
+<li>依赖分析：构建数据流图</li>
+<li>资源分配：PE和存储分配</li>
+<li>调度优化：最小化空闲周期</li>
+<li>布局优化：最小化通信距离</li>
+</ol>
+<p><strong>动态调度支持</strong></p>
+<p>运行时自适应调整：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 硬件性能计数器</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stall_cycles</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">trigger_rebalancing</span><span class="p">();</span>
+<span class="w">    </span><span class="n">adjust_dataflow_pattern</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="764">7.6.4 弹性计算模式</h3>
+<p><strong>可变并行度</strong></p>
+<p>根据功耗预算动态调整：</p>
+<div class="codehilite"><pre><span></span><code>高性能模式：所有PE激活，最大并行度
+平衡模式：  75% PE激活，DVFS调节
+低功耗模式：50% PE激活，激进电源门控
+</code></pre></div>
+
+<p><strong>负载均衡机制</strong></p>
+<p>工作窃取（Work Stealing）：</p>
+<ul>
+<li>空闲PE从忙碌PE获取任务</li>
+<li>减少整体执行时间</li>
+<li>功耗节省：15-25%</li>
+</ul>
+<h3 id="765-cgra">7.6.5 新兴CGRA技术</h3>
+<ol>
+<li><strong>近数据CGRA</strong>
+将计算单元集成到存储器附近：</li>
+</ol>
+<ul>
+<li>减少数据移动</li>
+<li>支持原位计算</li>
+<li>功耗降低：40-60%</li>
+</ul>
+<ol start="2">
+<li><strong>异构CGRA</strong>
+混合不同类型的PE：</li>
+</ol>
+<ul>
+<li>数字PE：精确计算</li>
+<li>模拟PE：近似计算</li>
+<li>专用PE：特定算子加速</li>
+</ul>
+<ol start="3">
+<li><strong>量子-经典混合CGRA</strong>
+集成量子处理单元：</li>
+</ol>
+<ul>
+<li>量子优化求解</li>
+<li>经典预处理/后处理</li>
+<li>探索性研究阶段</li>
+</ul>
+<h3 id="766">7.6.6 设计空间探索</h3>
+<p><strong>Roofline模型扩展</strong></p>
+<p>考虑可重构开销的性能上界：
+$$Performance = min(Peak_Compute, BW \times Intensity - Reconfig_Cost)$$</p>
+<p><strong>多目标优化</strong></p>
+<p>Pareto最优前沿：</p>
+<div class="codehilite"><pre><span></span><code>目标：性能、功耗、面积、灵活性
+约束：热设计功耗、延迟要求
+方法：遗传算法、模拟退火
+</code></pre></div>
+
+<h2 id="_1">本章小结</h2>
+<p>数据流架构是低功耗AI芯片设计的核心，本章系统介绍了从脉动阵列到可重构架构的关键技术：</p>
+<p><strong>核心概念</strong>：</p>
+<ol>
+<li><strong>脉动阵列</strong>：通过规则的数据流动实现高数据重用，降低内存访问功耗</li>
+<li><strong>空间计算</strong>：将计算映射到物理空间，通过并行化和专用化提升能效</li>
+<li><strong>数据重用</strong>：权重、输入和部分和三种重用模式的优化</li>
+<li><strong>片上网络</strong>：高效的NoC设计降低数据传输功耗</li>
+<li><strong>可重构架构</strong>：动态适应不同工作负载，实现灵活性与效率的平衡</li>
+</ol>
+<p><strong>关键公式</strong>：</p>
+<ul>
+<li>脉动阵列功耗：$P_{total} = P_{compute} + P_{local} + P_{global}$</li>
+<li>数据传输能耗：$E_{transfer} = Distance \times Data_size \times E_{per_hop}$</li>
+<li>NoC路由功耗：$E_{route} = E_{switch} \times hops + E_{link} \times distance$</li>
+<li>缓存优化约束：$Tile_size \leq Cache_size$</li>
+</ul>
+<p><strong>设计要点</strong>：</p>
+<ul>
+<li>最大化数据局部性，减少长距离数据传输</li>
+<li>采用层次化存储结构，平衡容量、带宽和功耗</li>
+<li>根据应用特征选择合适的数据流模式</li>
+<li>编译器与硬件协同优化</li>
+<li>支持动态重配置以适应多样化工作负载</li>
+</ul>
+<h2 id="_2">练习题</h2>
+<h3 id="_3">基础题</h3>
+<p><strong>习题7.1</strong> 设计一个4×4的输出固定（OS）脉动阵列，计算两个4×4矩阵的乘法。画出数据流动图，标注每个时钟周期各PE的输入和计算结果。</p>
+<p><em>Hint</em>：考虑数据延迟输入的时序安排，确保正确的乘累加对齐。</p>
+<details>
+<summary>参考答案</summary>
+<p>脉动阵列需要斜向输入数据以保证计算对齐。对于4×4 OS脉动阵列：</p>
+<ul>
+<li>第1个时钟：a₀₀进入PE₀₀，b₀₀进入PE₀₀</li>
+<li>第2个时钟：a₀₁进入PE₀₀，b₁₀进入PE₀₀；a₁₀进入PE₁₀，b₀₁进入PE₀₁</li>
+<li>依此类推，确保aᵢₖ和bₖⱼ在正确的时间在PEᵢⱼ相遇</li>
+<li>每个PE保持部分和，7个时钟周期后得到完整结果</li>
+</ul>
+</details>
+<p><strong>习题7.2</strong> 给定一个卷积层：输入32×32×64，卷积核3×3×64×128，stride=1，padding=1。计算在8×8脉动阵列上执行需要多少个时钟周期？假设采用权重固定模式。</p>
+<p><em>Hint</em>：计算总的MAC操作数，然后除以脉动阵列的计算能力。</p>
+<details>
+<summary>参考答案</summary>
+<p>总MAC操作数 = 32×32×3×3×64×128 = 75,497,472
+脉动阵列每周期计算：8×8 = 64 MACs
+总时钟周期 = 75,497,472 / 64 = 1,179,648 cycles
+考虑数据加载和流水线填充，实际周期数会略高。</p>
+</details>
+<p><strong>习题7.3</strong> 比较三种数据流模式（WS、OS、RS）在执行批大小为1和批大小为128的全连接层时的数据重用率。假设权重矩阵为1024×1024。</p>
+<p><em>Hint</em>：分析每种模式下权重和激活值的读取次数。</p>
+<details>
+<summary>参考答案</summary>
+<p>批大小=1时：</p>
+<ul>
+<li>WS：权重重用率=1，激活重用率=1024</li>
+<li>OS：权重重用率=1，激活重用率=1</li>
+<li>RS：权重重用率=1，激活重用率适中</li>
+</ul>
+<p>批大小=128时：</p>
+<ul>
+<li>WS：权重重用率=128，激活重用率=1024</li>
+<li>OS：权重重用率=128，激活重用率=1</li>
+<li>RS：权重和激活重用率都较高</li>
+</ul>
+<p>结论：大批次时WS模式最优，小批次时RS模式更灵活。</p>
+</details>
+<h3 id="_4">挑战题</h3>
+<p><strong>习题7.4</strong> 设计一个自适应NoC路由算法，能够根据网络拥塞情况动态选择XY路由或YX路由。分析该算法的死锁避免机制和功耗开销。</p>
+<p><em>Hint</em>：考虑使用虚拟通道来避免死锁，评估额外的控制逻辑功耗。</p>
+<details>
+<summary>参考答案</summary>
+<p>自适应路由算法设计：</p>
+<ol>
+<li>每个路由器监控输出端口队列长度</li>
+<li>当X方向拥塞度&gt;阈值时，优先Y方向路由</li>
+<li>使用2个虚拟通道：VC0用于XY路由，VC1用于YX路由</li>
+<li>死锁避免：不同转向使用不同VC，打破循环依赖</li>
+<li>功耗开销：
+   - 拥塞监控：~5%额外功耗
+   - 虚拟通道：~15%缓冲功耗增加
+   - 总体功耗增加：~20%
+   - 但可减少重传，综合功耗可能降低10-15%</li>
+</ol>
+</details>
+<p><strong>习题7.5</strong> 给定功耗约束为10W，设计一个AI加速器的存储层次。要求支持ResNet-50推理，批大小为1，目标延迟&lt;10ms。给出各级缓存的容量、带宽和功耗分配。</p>
+<p><em>Hint</em>：先分析ResNet-50的数据重用特征，然后根据roofline模型设计存储层次。</p>
+<details>
+<summary>参考答案</summary>
+<p>存储层次设计：</p>
+<ol>
+<li>L0寄存器：2KB，2TB/s，0.5W</li>
+<li>L1缓存：64KB，500GB/s，1.5W</li>
+<li>L2缓存：2MB，100GB/s，2W</li>
+<li>DRAM：4GB，50GB/s，3W</li>
+<li>计算单元：3W（峰值8 TOPS INT8）</li>
+</ol>
+<p>关键设计点：</p>
+<ul>
+<li>L1容量足够存储一个残差块的激活值</li>
+<li>L2容量存储多个层的权重</li>
+<li>带宽满足计算需求：8 TOPS × 2 bytes = 16 GB/s最小带宽</li>
+<li>功耗分配保证持续运行不超过10W</li>
+</ul>
+</details>
+<p><strong>习题7.6</strong> 分析在CGRA上映射Transformer注意力机制的挑战。提出一种优化的映射策略，包括PE分配、数据流模式选择和存储管理。估算相比GPU的功耗优势。</p>
+<p><em>Hint</em>：注意力机制包含矩阵乘法、softmax和element-wise操作，需要考虑不同算子的特征。</p>
+<details>
+<summary>参考答案</summary>
+<p>Transformer映射策略：</p>
+<ol>
+<li>
+<p>PE分配：
+   - 60% PE用于QK^T矩阵乘法
+   - 20% PE用于Softmax计算
+   - 20% PE用于注意力权重与V相乘</p>
+</li>
+<li>
+<p>数据流优化：
+   - QK^T：输出固定模式，重用Q矩阵
+   - Softmax：流式处理，减少中间存储
+   - 注意力输出：权重固定模式</p>
+</li>
+<li>
+<p>存储管理：
+   - KV Cache常驻L2
+   - Q矩阵分块处理
+   - 使用双缓冲隐藏数据传输</p>
+</li>
+<li>
+<p>功耗优势：
+   - CGRA：定制数据通路，减少50%数据移动
+   - 专用Softmax单元：比通用计算节省70%功耗
+   - 总体功耗：相比GPU降低60-70%
+   - 代价：灵活性降低，只能高效执行特定模型</p>
+</li>
+</ol>
+</details>
+<p><strong>习题7.7</strong>（开放性思考题）未来的数据流架构可能如何演进以支持大语言模型（LLM）的高效推理？考虑内存墙、稀疏性和动态性等挑战。</p>
+<p><em>Hint</em>：思考存内计算、近数据处理、动态稀疏等新技术的应用。</p>
+<details>
+<summary>参考答案</summary>
+<p>未来数据流架构演进方向：</p>
+<ol>
+<li>
+<p>存内计算集成：
+   - 在HBM中集成计算单元
+   - 支持KV Cache的原位更新
+   - 减少数据移动80%以上</p>
+</li>
+<li>
+<p>动态稀疏架构：
+   - 硬件支持非结构化稀疏
+   - 运行时稀疏模式识别
+   - 自适应计算跳过</p>
+</li>
+<li>
+<p>分布式推理架构：
+   - 多芯片协同，突破单芯片内存限制
+   - 高速片间互连（光互连）
+   - 流水线并行优化</p>
+</li>
+<li>
+<p>智能预取机制：
+   - 基于注意力模式的预测性加载
+   - 投机执行支持
+   - 减少内存访问延迟</p>
+</li>
+<li>
+<p>混合精度数据流：
+   - 不同层/头使用不同精度
+   - 动态精度调整
+   - 关键路径高精度，其他低精度</p>
+</li>
+</ol>
+<p>这些技术组合可能实现10-100倍能效提升。</p>
+</details>
+<h2 id="_5">常见陷阱与错误</h2>
+<ol>
+<li>
+<p><strong>脉动阵列利用率低</strong>
+   - 错误：矩阵维度与阵列大小不匹配导致PE空闲
+   - 解决：采用分块策略，优化块大小</p>
+</li>
+<li>
+<p><strong>数据等待导致停顿</strong>
+   - 错误：计算速度超过数据供给速度
+   - 解决：预取机制，双缓冲设计</p>
+</li>
+<li>
+<p><strong>NoC拥塞</strong>
+   - 错误：热点节点造成网络阻塞
+   - 解决：负载均衡，自适应路由</p>
+</li>
+<li>
+<p><strong>缓存抖动</strong>
+   - 错误：工作集超过缓存容量，频繁换入换出
+   - 解决：循环分块，调整tile大小</p>
+</li>
+<li>
+<p><strong>重配置开销过大</strong>
+   - 错误：频繁切换配置导致性能下降
+   - 解决：批量处理，减少配置切换</p>
+</li>
+<li>
+<p><strong>功耗模型不准确</strong>
+   - 错误：忽略控制逻辑和空闲功耗
+   - 解决：全面的功耗建模，包含静态功耗</p>
+</li>
+</ol>
+<h2 id="_6">最佳实践检查清单</h2>
+<h3 id="_7">架构设计阶段</h3>
+<ul>
+<li>[ ] 根据目标应用选择合适的数据流模式</li>
+<li>[ ] 评估不同并行度的功耗-性能权衡</li>
+<li>[ ] 设计层次化的存储结构</li>
+<li>[ ] 考虑数据重用的三个维度</li>
+<li>[ ] 预留可扩展性和灵活性</li>
+</ul>
+<h3 id="_8">详细设计阶段</h3>
+<ul>
+<li>[ ] 优化PE的pipeline深度</li>
+<li>[ ] 实现高效的同步机制</li>
+<li>[ ] 设计低功耗的互连网络</li>
+<li>[ ] 支持多种数据精度</li>
+<li>[ ] 加入动态功耗管理</li>
+</ul>
+<h3 id="_9">实现优化阶段</h3>
+<ul>
+<li>[ ] 最小化控制逻辑开销</li>
+<li>[ ] 优化时钟树设计</li>
+<li>[ ] 实现细粒度的电源门控</li>
+<li>[ ] 验证最坏情况功耗</li>
+<li>[ ] 测试不同工作负载下的能效</li>
+</ul>
+<h3 id="_10">系统集成阶段</h3>
+<ul>
+<li>[ ] 编译器与硬件协同优化</li>
+<li>[ ] 实现高效的任务调度</li>
+<li>[ ] 支持运行时自适应</li>
+<li>[ ] 监控和调试接口</li>
+<li>[ ] 完整的功耗分析</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter6.html" class="nav-link prev">← 第6章：近似计算技术</a><a href="chapter8.html" class="nav-link next">第8章：存储层次优化 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

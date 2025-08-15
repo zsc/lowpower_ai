@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第9章：数字存内计算架构</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">低功耗AI推理芯片设计教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：低功耗AI芯片概述</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：神经网络压缩基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：稀疏化与结构化稀疏</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：高效卷积算法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：Transformer的低功耗实现</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：近似计算技术</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：数据流架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：存储层次优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：数字存内计算架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模拟计算低功耗电路设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：模拟存内计算架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：异步电路设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：多电压域设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：时钟与电源管理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：低功耗物理设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：EDA工具链与功耗优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：布局布线的功耗优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第18章：2.5D/3D封装技术</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第19章：封装级热管理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第20章：电源完整性设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第21章：可穿戴设备AI芯片</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter22.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第22章：CMOS图像传感器低功耗设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter23.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第23章：智能安防芯片设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter24.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第24章：自动驾驶推理芯片</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter25.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第25章：具身智能处理器</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter26.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第26章：软硬件协同优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter27.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第27章：基准测试与能效评估</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter28.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第28章：未来趋势与展望</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="9">第9章：数字存内计算架构</h1>
+<p>本章深入探讨数字存内计算（Processing-In-Memory, PIM）架构，这是突破冯诺依曼瓶颈、大幅降低数据搬移功耗的关键技术。我们将从存储墙问题出发，系统分析SRAM和DRAM两种主流数字PIM实现方案，探讨算子映射策略，并通过Samsung HBM-PIM等工业案例理解实际设计权衡。本章还将深入讨论近数据计算中的缓存一致性挑战，为设计高效能数字PIM系统提供理论和实践指导。</p>
+<h2 id="91">9.1 冯诺依曼瓶颈与存储墙</h2>
+<h3 id="911">9.1.1 冯诺依曼架构的根本限制</h3>
+<p>冯诺依曼架构自1945年提出以来，一直是现代计算机系统的基础。其核心特征是计算单元与存储单元的物理分离，通过总线进行数据交换。这种架构在传统计算中运行良好，但在数据密集型的AI推理任务中暴露出严重的效率问题。</p>
+<p>从信息理论角度看，冯诺依曼架构的根本问题在于信息的时空局部性失配。AI推理中的张量运算具有高度的数据并行性，理想情况下应该在数据存储位置就地计算。然而，传统架构强制要求数据必须经过以下路径：</p>
+<div class="codehilite"><pre><span></span><code>存储器 → 缓存层次 → 寄存器 → ALU → 寄存器 → 缓存层次 → 存储器
+</code></pre></div>
+
+<p>这种往返搬移不仅增加延迟，更关键的是消耗大量能量。根据45nm工艺节点的测量数据：</p>
+<ul>
+<li>32位整数加法：0.1 pJ</li>
+<li>32位SRAM访问：5 pJ</li>
+<li>32位DRAM访问：640 pJ</li>
+</ul>
+<p>可见，数据搬移的能耗比实际计算高出2-3个数量级。对于具有百亿参数的大模型，仅权重读取就需要数十焦耳的能量，这在边缘设备上是不可接受的。</p>
+<h3 id="912">9.1.2 存储墙的量化分析</h3>
+<p>存储墙（Memory Wall）问题可以从带宽和功耗两个维度量化分析。我们定义计算强度（Computational Intensity）为：</p>
+<p>$$CI = \frac{\text{Operations}}{\text{Memory Access}} \quad [\text{OPs/Byte}]$$
+对于典型的矩阵乘法 $\mathbf{C} = \mathbf{A} \times \mathbf{B}$，其中 $\mathbf{A} \in \mathbb{R}^{M \times K}$，$\mathbf{B} \in \mathbb{R}^{K \times N}$：</p>
+<ul>
+<li>计算量：$2MNK$ OPs</li>
+<li>内存访问：$(MK + KN + MN) \times \text{sizeof(datatype)}$ Bytes</li>
+</ul>
+<p>当无法充分重用数据时，$CI$ 值很低。以 GEMM 为例，假设 $M=N=K=1024$，使用FP16：
+$$CI = \frac{2 \times 1024^3}{3 \times 1024^2 \times 2} \approx 341 \text{ OPs/Byte}$$
+而现代GPU的计算吞吐量与内存带宽之比（机器平衡点）为：
+$$\text{Machine Balance} = \frac{\text{Peak FLOPS}}{\text{Memory Bandwidth}}$$
+以NVIDIA A100为例：</p>
+<ul>
+<li>峰值FP16性能：312 TFLOPS</li>
+<li>HBM2e带宽：2039 GB/s</li>
+<li>机器平衡点：$\frac{312 \times 10^{12}}{2039 \times 10^9} \approx 153$ OPs/Byte</li>
+</ul>
+<p>当 $CI &lt; \text{Machine Balance}$ 时，系统受内存带宽限制。这解释了为什么许多AI工作负载无法充分利用计算资源。</p>
+<h3 id="913">9.1.3 数据搬移的能耗分解</h3>
+<p>数据搬移能耗可以分解为多个层次，每个层次的访问能耗呈指数级增长：</p>
+<div class="codehilite"><pre><span></span><code>寄存器文件 (RF)：  0.1-0.5 pJ/access
+L1 Cache：        1-5 pJ/access  
+L2 Cache：        5-20 pJ/access
+L3 Cache：        20-50 pJ/access
+DRAM：            200-640 pJ/access
+Off-chip I/O：    1000-2500 pJ/access
+</code></pre></div>
+
+<p>考虑一个简单的向量加法 $\mathbf{c} = \mathbf{a} + \mathbf{b}$，其中向量长度为 $n$：</p>
+<ul>
+<li>计算能耗：$E_{compute} = n \times E_{add} \approx 0.1n$ pJ</li>
+<li>DRAM访问能耗：$E_{mem} = 3n \times E_{DRAM} \approx 1920n$ pJ</li>
+<li>能耗比：$\frac{E_{mem}}{E_{compute}} \approx 19200$</li>
+</ul>
+<p>这个巨大的差异促使我们重新思考计算架构。数据搬移的能耗还可以用RC模型建模：
+$$E_{wire} = \alpha \cdot C_{wire} \cdot V_{dd}^2 \cdot L$$
+其中 $C_{wire}$ 是单位长度电容，$L$ 是互连长度，$\alpha$ 是活动因子。随着芯片面积增大，长距离互连的能耗问题愈发严重。</p>
+<h3 id="914">9.1.4 存内计算的基本原理</h3>
+<p>存内计算（Processing-In-Memory, PIM）通过将计算单元集成到存储阵列中，从根本上消除了数据搬移开销。其核心思想是利用存储阵列的内在并行性执行计算。</p>
+<p>数字PIM的基本操作模式包括：</p>
+<ol>
+<li><strong>行并行计算</strong>：同时激活多行，在位线上执行逻辑运算</li>
+<li><strong>列并行计算</strong>：对整行数据并行处理</li>
+<li><strong>阵列级计算</strong>：利用存储阵列作为查找表或计算矩阵</li>
+</ol>
+<p>以SRAM为例，传统读操作只激活一行，而PIM模式可以：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">传统模式</span><span class="err">：</span><span class="n">激活Row</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">读取Data</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">送至ALU</span>
+<span class="n">PIM模式</span><span class="err">：</span><span class="n">激活Row</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="n">和Row</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">位线上直接计算AND</span><span class="o">/</span><span class="ow">OR</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">写回Row</span><span class="o">[</span><span class="n">k</span><span class="o">]</span>
+</code></pre></div>
+
+<p>这种计算方式的能效优势来自：</p>
+<ul>
+<li><strong>短距离</strong>：计算在存储单元附近完成，互连长度从毫米级降至微米级</li>
+<li><strong>高并行度</strong>：一次操作可处理整行/列数据</li>
+<li><strong>低电压摆幅</strong>：利用位线的小信号特性</li>
+</ul>
+<p>存内计算的理论能效极限可以用Landauer原理估算：
+$$E_{min} = k_B T \ln(2) \approx 2.87 \times 10^{-21} \text{ J/bit} \quad (@300K)$$
+虽然实际电路远未达到这个极限，但相比传统架构已有数量级的改进空间。</p>
+<h2 id="92-sram">9.2 SRAM数字存内计算</h2>
+<h3 id="921-sram-pim">9.2.1 SRAM-PIM基本架构</h3>
+<p>SRAM作为片上存储的主力，具有高速、低延迟的特点，是实现数字PIM的理想载体。标准6T SRAM单元由两个交叉耦合的反相器和两个访问晶体管组成：</p>
+<div class="codehilite"><pre><span></span><code>     VDD                VDD
+      |                  |
+    ┌─┴─┐              ┌─┴─┐
+    │MP1│              │MP2│
+    └─┬─┘              └─┬─┘
+      ├────────┬────────┤
+      │        │        │
+    ┌─┴─┐    ┌─┴─┐    ┌─┴─┐
+WL──┤MN3├────┤   ├────┤MN4├──WL
+    └───┘    │ Q │    └───┘
+             └───┘
+      │                  │
+    ┌─┴─┐              ┌─┴─┐
+    │MN1│              │MN2│
+    └───┘              └───┘
+      │                  │
+     GND                GND
+      │                  │
+     BL                 BLB
+</code></pre></div>
+
+<p>在PIM模式下，SRAM阵列不仅存储数据，还执行计算。关键创新在于利用位线（BL）的电荷共享机制实现逻辑运算。基本的SRAM-PIM架构包括：</p>
+<ol>
+<li><strong>计算使能逻辑</strong>：控制多行同时激活</li>
+<li><strong>感知放大器增强</strong>：支持多值检测</li>
+<li><strong>局部ALU</strong>：每列或每几列配置简单运算单元</li>
+<li><strong>结果缓冲器</strong>：暂存中间计算结果</li>
+</ol>
+<p>典型的SRAM-PIM操作序列：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1.</span><span class="w"> </span><span class="n">预充电位线至VDD</span><span class="o">/</span><span class="mf">2</span>
+<span class="mf">2.</span><span class="w"> </span><span class="n">同时激活多个字线</span><span class="err">（</span><span class="n">WL</span><span class="err">）</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">位线电压根据存储值发生变化</span>
+<span class="mf">4.</span><span class="w"> </span><span class="n">感知放大器检测并放大信号</span>
+<span class="mf">5.</span><span class="w"> </span><span class="n">结果写回指定行或输出</span>
+</code></pre></div>
+
+<p>这种架构的关键优势是复用现有SRAM结构，仅需少量额外逻辑即可实现PIM功能。</p>
+<h3 id="922">9.2.2 位线计算技术</h3>
+<p>位线计算是SRAM-PIM的核心技术，通过控制多行激活实现不同的逻辑功能。当两行同时激活时，位线电压由两个单元的存储值共同决定：</p>
+<p>对于AND操作：</p>
+<ul>
+<li>Cell1=1, Cell2=1 → BL保持高电平（逻辑1）</li>
+<li>Cell1=0, Cell2=X → BL下拉至低电平（逻辑0）</li>
+<li>Cell1=X, Cell2=0 → BL下拉至低电平（逻辑0）</li>
+</ul>
+<p>位线电压可以建模为：
+$$V_{BL} = V_{pre} + \frac{\Delta Q}{C_{BL}}$$
+其中 $V_{pre}$ 是预充电压，$\Delta Q$ 是电荷变化量，$C_{BL}$ 是位线电容。</p>
+<p>更复杂的运算通过级联基本操作实现。例如，全加器可以分解为：</p>
+<div class="codehilite"><pre><span></span><code>Sum = A ⊕ B ⊕ Cin
+Cout = AB + BCin + ACin
+</code></pre></div>
+
+<p>每个基本操作映射到一次或多次位线计算。通过精心设计激活序列，可以实现：</p>
+<ul>
+<li><strong>布尔运算</strong>：AND, OR, XOR, NOT</li>
+<li><strong>算术运算</strong>：加法、减法、比较</li>
+<li><strong>向量运算</strong>：点积、归约操作</li>
+</ul>
+<p>位线计算的能效优势来自：
+$$E_{BL-compute} = C_{BL} \cdot V_{DD} \cdot \Delta V \approx 0.5-2 \text{ pJ/op}$$
+相比传统ALU（~10-50 pJ/op），能效提升5-10倍。</p>
+<h3 id="923">9.2.3 多行激活与并行计算</h3>
+<p>传统SRAM设计中，多行激活会导致位线冲突和数据破坏。PIM设计通过以下技术实现安全的多行激活：</p>
+<ol>
+<li>
+<p><strong>弱激活技术</strong>：降低字线电压，限制单元驱动能力
+$$V_{WL} = V_{DD} - \Delta V_{margin}$$</p>
+</li>
+<li>
+<p><strong>时序控制</strong>：精确控制激活时间窗口
+$$t_{active} &lt; \frac{C_{BL} \cdot \Delta V_{sense}}{I_{cell}}$$</p>
+</li>
+<li>
+<p><strong>隔离晶体管</strong>：在关键路径插入隔离开关</p>
+</li>
+</ol>
+<p>并行度分析：假设SRAM阵列有 $m$ 行 $n$ 列，每次激活 $k$ 行：</p>
+<ul>
+<li>并行度：$P = n \times k$</li>
+<li>吞吐量：$T = \frac{n \times k}{t_{cycle}}$ ops/s</li>
+<li>能效：$\eta = \frac{n \times k \times E_{op}}{P_{total}}$ ops/J</li>
+</ul>
+<p>实际设计中，$k$ 的选择需要平衡：</p>
+<ul>
+<li>过小：并行度不足，未充分利用硬件</li>
+<li>过大：位线噪声增加，可能导致错误</li>
+</ul>
+<p>典型设计选择 $k=2-8$，对应不同的计算模式：</p>
+<div class="codehilite"><pre><span></span><code>k=2: 基本逻辑运算（AND/OR）
+k=3: 三输入函数（全加器）
+k=4-8: 复杂函数或查找表
+</code></pre></div>
+
+<h3 id="924-sram-pim">9.2.4 SRAM-PIM的功耗优势</h3>
+<p>SRAM-PIM的功耗优势可以从多个层面分析：</p>
+<ol>
+<li><strong>数据搬移消除</strong>
+传统路径：SRAM → L1 → ALU → L1 → SRAM
+PIM路径：SRAM内部完成</li>
+</ol>
+<p>能耗节省：
+$$\Delta E = n \times (E_{L1-read} + E_{L1-write} + E_{interconnect}) \approx 10-20 \text{ pJ/op}$$</p>
+<ol start="2">
+<li><strong>电压摆幅降低</strong>
+- 传统：全摆幅（0 to VDD）
+- PIM：小信号（~100-200mV）</li>
+</ol>
+<p>功耗降低比例：
+$$\frac{P_{PIM}}{P_{traditional}} = \left(\frac{\Delta V_{small}}{V_{DD}}\right)^2 \approx 0.01-0.04$$</p>
+<ol start="3">
+<li>
+<p><strong>并行计算摊销</strong>
+固定开销（如译码、时钟）被大量并行操作摊销：
+$$E_{per-op} = \frac{E_{fixed} + n \times E_{variable}}{n}$$
+当 $n$ 足够大时，$E_{per-op} \to E_{variable}$，接近理论下限。</p>
+</li>
+<li>
+<p><strong>实测功耗对比</strong>
+以1MB SRAM阵列执行矩阵乘法为例（28nm工艺）：</p>
+</li>
+</ol>
+<p>| 指标 | 传统架构 | SRAM-PIM | 改进比 |</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>传统架构</th>
+<th>SRAM-PIM</th>
+<th>改进比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动态功耗</td>
+<td>125 mW</td>
+<td>18 mW</td>
+<td>6.9×</td>
+</tr>
+<tr>
+<td>静态功耗</td>
+<td>15 mW</td>
+<td>16 mW</td>
+<td>0.94×</td>
+</tr>
+<tr>
+<td>能效</td>
+<td>0.8 TOPS/W</td>
+<td>5.5 TOPS/W</td>
+<td>6.9×</td>
+</tr>
+<tr>
+<td>面积开销</td>
+<td>基准</td>
+<td>+8%</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>SRAM-PIM特别适合以下场景：</p>
+<ul>
+<li><strong>位宽不敏感运算</strong>：二值网络、三值网络</li>
+<li><strong>稀疏激活</strong>：ReLU后的特征图</li>
+<li><strong>局部运算</strong>：卷积、池化</li>
+<li><strong>查找表操作</strong>：激活函数、量化/反量化</li>
+</ul>
+<p>设计优化建议：</p>
+<ol>
+<li>采用分层位线减少电容</li>
+<li>使用本地感知放大器降低延迟</li>
+<li>实现可配置并行度适应不同工作负载</li>
+<li>集成压缩解码器直接处理压缩数据</li>
+</ol>
+<h2 id="93-dram-pimhbm-pim">9.3 DRAM-PIM架构（HBM-PIM）</h2>
+<h3 id="931-dram">9.3.1 DRAM存储层次与带宽限制</h3>
+<p>DRAM作为主存储器，容量大但访问延迟高，是系统性能的主要瓶颈。现代DRAM的层次结构为：</p>
+<div class="codehilite"><pre><span></span><code>Channel → Rank → Chip → Bank → Subarray → Mat → Cell
+</code></pre></div>
+
+<p>每一层都引入了带宽限制：</p>
+<ul>
+<li><strong>通道带宽</strong>：受I/O引脚数和频率限制，典型DDR4-3200为25.6 GB/s</li>
+<li><strong>Bank冲突</strong>：多个请求访问同一Bank导致串行化</li>
+<li><strong>行缓冲局部性</strong>：频繁的行激活/预充电开销</li>
+</ul>
+<p>带宽利用率可以建模为：
+$$BW_{eff} = BW_{peak} \times \eta_{bus} \times \eta_{bank} \times \eta_{row}$$
+其中：</p>
+<ul>
+<li>$\eta_{bus}$：总线利用率（~70-80%）</li>
+<li>$\eta_{bank}$：Bank并行效率（~60-70%）</li>
+<li>$\eta_{row}$：行缓冲命中率（~50-80%）</li>
+</ul>
+<p>实际有效带宽仅为峰值的25-45%。AI工作负载的随机访问模式使情况更糟：</p>
+<p>以Transformer的注意力计算为例，访问模式近似随机：
+$$P(row_miss) = 1 - \frac{1}{n_{rows}} \approx 1 \quad (n_{rows} &gt;&gt; 1)$$
+每次行未命中的开销：
+$$t_{penalty} = t_{PRE} + t_{ACT} + t_{CAS} \approx 50-60 \text{ ns}$$
+这相当于损失200-240个时钟周期的计算机会。</p>
+<h3 id="932-hbmpim">9.3.2 HBM架构与PIM集成</h3>
+<p>高带宽内存（HBM）通过3D堆叠和硅通孔（TSV）技术大幅提升带宽：</p>
+<div class="codehilite"><pre><span></span><code>     ┌─────────────────┐
+     │   Logic Die     │  ← PIM计算单元
+     ├─────────────────┤
+     │   DRAM Die 8    │  ← 16个Bank
+     ├─────────────────┤     
+     │   DRAM Die 7    │     每个Bank: 
+     ├─────────────────┤     - 16-32MB容量
+     │      ...        │     - 独立控制
+     ├─────────────────┤     - 局部计算单元
+     │   DRAM Die 1    │
+     └─────────────────┘
+            ││││
+            ││││  ← TSV (每个~10-20 μm)
+            ││││
+     ┌─────────────────┐
+     │  Silicon Inter- │
+     │     poser       │
+     └─────────────────┘
+</code></pre></div>
+
+<p>HBM-PIM的关键创新：</p>
+<ol>
+<li><strong>Bank级PIM单元</strong>：每个Bank配置专用计算逻辑</li>
+<li><strong>TSV互连</strong>：提供~1TB/s的内部带宽</li>
+<li><strong>近数据处理</strong>：计算单元距离存储阵列&lt;1mm</li>
+</ol>
+<p>HBM2E规格（8-Hi堆叠）：</p>
+<ul>
+<li>容量：16GB（8层×2GB）</li>
+<li>带宽：460 GB/s（1024-bit × 3.6 Gbps）</li>
+<li>Bank数：128个（8层×16 Banks）</li>
+<li>功耗：~7-10W</li>
+</ul>
+<p>PIM集成后的改进：
+$$Speedup = \frac{BW_{internal}}{BW_{external}} = \frac{1024 \text{ GB/s}}{460 \text{ GB/s}} \approx 2.2×$$
+但更重要的是消除了片外数据传输：
+$$E_{saved} = n_{ops} \times (E_{HBM-controller} + E_{PHY} + E_{PCB}) \approx 15-20 \text{ pJ/bit}$$</p>
+<h3 id="933-bank">9.3.3 Bank级并行计算</h3>
+<p>Bank级并行是HBM-PIM的核心优势。每个Bank可以独立执行计算，实现大规模并行：</p>
+<p><strong>并行度分析：</strong></p>
+<ul>
+<li>Bank数量：128个</li>
+<li>每Bank计算单元：16-bit MAC × 16个</li>
+<li>总并行度：128 × 16 = 2048个并行MAC</li>
+</ul>
+<p><strong>Bank内计算架构：</strong></p>
+<div class="codehilite"><pre><span></span><code>Row Buffer (8KB)
+    ↓
+┌─────────────────────────┐
+│  16×16-bit MAC Array    │ ← 可编程计算单元
+├─────────────────────────┤
+│  Local Register File    │ ← 256B局部存储
+├─────────────────────────┤
+│  Control Logic          │ ← 指令译码
+└─────────────────────────┘
+    ↓
+Global I/O
+</code></pre></div>
+
+<p>计算模式：</p>
+<ol>
+<li>
+<p><strong>SIMD模式</strong>：所有Bank执行相同操作
+   - 适合：矩阵乘法、卷积
+   - 吞吐量：2048 × 16-bit MAC × 1.2GHz = 4.9 TOPS</p>
+</li>
+<li>
+<p><strong>MIMD模式</strong>：各Bank独立操作
+   - 适合：稀疏运算、不规则访问
+   - 灵活性高但编程复杂</p>
+</li>
+<li>
+<p><strong>Pipeline模式</strong>：Bank间流水线
+   - 适合：深度网络推理
+   - 降低中间结果传输</p>
+</li>
+</ol>
+<p>功耗效率分析：
+$$\eta_{energy} = \frac{E_{compute}}{E_{compute} + E_{access}} = \frac{0.5}{0.5 + 20} \approx 2.4\%$$
+PIM后：
+$$\eta_{energy}^{PIM} = \frac{E_{compute}}{E_{compute} + E_{local}} = \frac{0.5}{0.5 + 2} = 20\%$$
+能效提升约8倍。</p>
+<h3 id="934-drampim">9.3.4 DRAM刷新与PIM操作协调</h3>
+<p>DRAM需要定期刷新以保持数据，这与PIM操作产生冲突。标准DRAM刷新要求：</p>
+<ul>
+<li>刷新周期：64ms（常温）/ 32ms（高温）</li>
+<li>刷新时间：~350ns per row</li>
+<li>刷新开销：~7%的带宽</li>
+</ul>
+<p>PIM操作期间的刷新策略：</p>
+<ol>
+<li>
+<p><strong>刷新感知调度</strong>
+将PIM操作划分为可中断的子任务：
+$$T_{task} &lt; T_{refresh_interval} - T_{refresh_time}$$
+典型值：$T_{task} &lt; 7.8\mu s - 350ns \approx 7.45\mu s$</p>
+</li>
+<li>
+<p><strong>选择性刷新</strong>
+只刷新包含有效数据的行：</p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span> <span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">valid</span> <span class="o">&amp;&amp;</span> <span class="n">row</span><span class="o">.</span><span class="n">age</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">):</span>
+    <span class="n">refresh</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">skip</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</code></pre></div>
+
+<p>可减少30-50%的刷新开销。</p>
+<ol start="3">
+<li>
+<p><strong>PIM操作作为隐式刷新</strong>
+某些PIM操作（如行复制）可以起到刷新作用：
+$$Refresh_{implicit} = Read_{row} + Write_{row}$$</p>
+</li>
+<li>
+<p><strong>刷新并行化</strong>
+利用Bank级并行，交错执行刷新和PIM：</p>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="n">Bank0</span><span class="o">:</span><span class="w"> </span><span class="n">PIM操作</span>
+<span class="n">Bank1</span><span class="o">:</span><span class="w"> </span><span class="err">刷新</span>
+<span class="n">Bank2</span><span class="o">:</span><span class="w"> </span><span class="n">PIM操作</span>
+<span class="n">Bank3</span><span class="o">:</span><span class="w"> </span><span class="err">刷新</span>
+<span class="o">...</span>
+</code></pre></div>
+
+<p>刷新对PIM性能的影响建模：
+$$Performance_{degradation} = \frac{T_{refresh}}{T_{window}} \times P_{conflict}$$
+其中 $P_{conflict}$ 是刷新与PIM操作冲突的概率。</p>
+<p>优化后的协调机制可将性能损失控制在5%以内，关键技术包括：</p>
+<ul>
+<li>智能刷新控制器：预测PIM操作模式</li>
+<li>弹性刷新时序：根据温度和错误率调整</li>
+<li>刷新-计算融合：将刷新操作扩展为简单计算</li>
+</ul>
+<h2 id="94-pim">9.4 数字PIM的算子映射</h2>
+<p>将神经网络算子高效映射到PIM硬件是实现性能和能效优势的关键。不同于传统处理器的串行执行模型，PIM需要充分利用存储阵列的内在并行性，同时考虑数据布局、访问模式和硬件约束。本节详细分析主要算子的映射策略，为PIM编译器设计提供理论基础。</p>
+<h3 id="941">9.4.1 矩阵乘法映射策略</h3>
+<p>矩阵乘法是深度学习的核心算子，占据了推理计算的70-90%。对于矩阵乘法 $\mathbf{C} = \mathbf{A} \times \mathbf{B}$，其中 $\mathbf{A} \in \mathbb{R}^{M \times K}$，$\mathbf{B} \in \mathbb{R}^{K \times N}$，PIM映射需要考虑三个维度的并行化。</p>
+<ol>
+<li><strong>输出静态映射（Output Stationary）</strong></li>
+</ol>
+<p>每个PIM单元负责计算输出矩阵的一个或多个元素：
+$$C_{ij} = \sum_{k=1}^{K} A_{ik} \times B_{kj}$$
+映射策略：</p>
+<ul>
+<li>将 $\mathbf{C}$ 的每行分配给一个Bank</li>
+<li>Bank内的MAC阵列计算该行的多个元素</li>
+<li>输入数据 $\mathbf{A}$ 和 $\mathbf{B}$ 流式传输</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">Bank</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="n">负责计算C</span><span class="o">[</span><span class="n">i, :</span><span class="o">]</span>
+<span class="k">for</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="k">range</span><span class="p">(</span><span class="n">K</span><span class="p">)</span><span class="err">:</span>
+<span class="w">    </span><span class="n">broadcast</span><span class="w"> </span><span class="n">A</span><span class="o">[</span><span class="n">i, k</span><span class="o">]</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="ow">all</span><span class="w"> </span><span class="n">MACs</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">Bank</span><span class="o">[</span><span class="n">i</span><span class="o">]</span>
+<span class="w">    </span><span class="k">load</span><span class="w"> </span><span class="n">B</span><span class="o">[</span><span class="n">k, :</span><span class="o">]</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">MAC</span><span class="w"> </span><span class="k">array</span>
+<span class="w">    </span><span class="n">MAC_array</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">A</span><span class="o">[</span><span class="n">i, k</span><span class="o">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="o">[</span><span class="n">k, :</span><span class="o">]</span>
+</code></pre></div>
+
+<p>优势：输出无需移动，减少写回开销
+劣势：输入数据需要广播，增加互连压力</p>
+<ol start="2">
+<li><strong>权重静态映射（Weight Stationary）</strong></li>
+</ol>
+<p>将权重矩阵 $\mathbf{B}$ 预先加载到PIM单元：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">每个Bank存储B的若干列</span>
+<span class="k">for</span><span class="w"> </span><span class="n">batch</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nl">input_batches</span><span class="p">:</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="k">range</span><span class="p">(</span><span class="n">M</span><span class="p">)</span><span class="err">:</span>
+<span class="w">        </span><span class="n">broadcast</span><span class="w"> </span><span class="n">A</span><span class="o">[</span><span class="n">i, :</span><span class="o">]</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="ow">all</span><span class="w"> </span><span class="n">Banks</span>
+<span class="w">        </span><span class="n">Bank</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="n">computes</span><span class="w"> </span><span class="n">C</span><span class="o">[</span><span class="n">i, j</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="o">[</span><span class="n">i, :</span><span class="o">]</span><span class="w"> </span><span class="err">·</span><span class="w"> </span><span class="n">B</span><span class="o">[</span><span class="n">:, j</span><span class="o">]</span>
+</code></pre></div>
+
+<p>这种映射特别适合推理场景，因为权重是静态的：</p>
+<ul>
+<li>权重利用率：100%（推理期间不变）</li>
+<li>激活重用度：$N$（列数）</li>
+<li>部分和累加：本地完成</li>
+</ul>
+<p>能耗分析：
+$$E_{WS} = M \times (E_{broadcast} + N \times E_{MAC} + N \times E_{accumulate})$$</p>
+<ol start="3">
+<li><strong>行并行分块策略</strong></li>
+</ol>
+<p>对于大矩阵，采用分块策略以适应有限的存储容量：
+$$\mathbf{C} = \begin{bmatrix} \mathbf{A}_1 \\ \mathbf{A}_2 \\ \vdots \end{bmatrix} \times [\mathbf{B}_1, \mathbf{B}_2, \cdots] = \begin{bmatrix} \mathbf{A}_1\mathbf{B}_1 &amp; \mathbf{A}_1\mathbf{B}_2 &amp; \cdots \\ \mathbf{A}_2\mathbf{B}_1 &amp; \mathbf{A}_2\mathbf{B}_2 &amp; \cdots \\ \vdots &amp; \vdots &amp; \ddots \end{bmatrix}$$
+块大小选择需要平衡：</p>
+<ul>
+<li>存储容量：$BlockSize \leq \frac{BankCapacity}{DataWidth}$</li>
+<li>计算效率：$BlockSize \geq \frac{K}{NumBanks}$</li>
+<li>带宽利用：$BlockSize = n \times CacheLine$</li>
+</ul>
+<ol start="4">
+<li><strong>稀疏感知映射</strong></li>
+</ol>
+<p>对于稀疏矩阵（如剪枝后的权重），采用压缩存储格式：</p>
+<p>CSR格式映射：</p>
+<div class="codehilite"><pre><span></span><code>values[]:  非零元素值
+col_idx[]: 列索引
+row_ptr[]: 行指针
+</code></pre></div>
+
+<p>PIM执行稀疏矩阵乘法：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="k">range</span><span class="p">(</span><span class="n">M</span><span class="p">)</span><span class="err">:</span>
+<span class="w">    </span><span class="k">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">row_ptr</span><span class="o">[</span><span class="n">i</span><span class="o">]</span>
+<span class="w">    </span><span class="k">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">row_ptr</span><span class="o">[</span><span class="n">i+1</span><span class="o">]</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="k">range</span><span class="p">(</span><span class="k">start</span><span class="p">,</span><span class="w"> </span><span class="k">end</span><span class="p">)</span><span class="err">:</span>
+<span class="w">        </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">col_idx</span><span class="o">[</span><span class="n">j</span><span class="o">]</span>
+<span class="w">        </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">values</span><span class="o">[</span><span class="n">j</span><span class="o">]</span>
+<span class="w">        </span><span class="n">C</span><span class="o">[</span><span class="n">i, :</span><span class="o">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="o">[</span><span class="n">col, :</span><span class="o">]</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">只计算非零元素</span>
+</code></pre></div>
+
+<p>稀疏度 $s$ 时的加速比：
+$$Speedup = \frac{1}{1-s} \times \eta_{overhead}$$
+其中 $\eta_{overhead}$ 考虑索引开销，典型值0.7-0.9。</p>
+<h3 id="942-pim">9.4.2 卷积操作的PIM实现</h3>
+<p>卷积运算可以转换为矩阵乘法（im2col），但这会引入大量数据复制。PIM允许直接在存储器中执行卷积，避免数据重排。</p>
+<ol>
+<li><strong>直接卷积映射</strong></li>
+</ol>
+<p>对于卷积 $Y = X * W$，其中：</p>
+<ul>
+<li>输入：$X \in \mathbb{R}^{C_{in} \times H \times W}$</li>
+<li>卷积核：$W \in \mathbb{R}^{C_{out} \times C_{in} \times K_h \times K_w}$</li>
+<li>输出：$Y \in \mathbb{R}^{C_{out} \times H' \times W'}$</li>
+</ul>
+<p>PIM映射策略：</p>
+<div class="codehilite"><pre><span></span><code>将输入特征图X分布存储在多个Bank
+每个Bank负责输出特征图的一个区域
+for oc in range(C_out):
+    for ic in range(C_in):
+        for kh in range(K_h):
+            for kw in range(K_w):
+                weight = W[oc, ic, kh, kw]
+                # 并行计算所有输出位置
+                Y[oc, :, :] += weight * X[ic, shifted(kh, kw)]
+</code></pre></div>
+
+<ol start="2">
+<li><strong>滑窗缓冲优化</strong></li>
+</ol>
+<p>利用卷积的滑窗特性，实现数据重用：</p>
+<div class="codehilite"><pre><span></span><code>     Input Feature Map
+    ┌─────────────────┐
+    │ █ █ █ ░ ░ ░ ░ ░ │ ← 窗口1
+    │ █ █ █ ░ ░ ░ ░ ░ │
+    │ █ █ █ ░ ░ ░ ░ ░ │
+    │ ░ █ █ █ ░ ░ ░ ░ │ ← 窗口2（重用2列）
+    │ ░ █ █ █ ░ ░ ░ ░ │
+    │ ░ █ █ █ ░ ░ ░ ░ │
+    └─────────────────┘
+</code></pre></div>
+
+<p>重用率计算：
+$$Reuse = \frac{K_h \times K_w - 1}{K_h \times K_w} \times 100\%$$
+对于3×3卷积，重用率达88.9%。</p>
+<ol start="3">
+<li><strong>深度可分离卷积的PIM优化</strong></li>
+</ol>
+<p>深度可分离卷积分为深度卷积和逐点卷积两步：</p>
+<p>深度卷积（Depthwise）：</p>
+<ul>
+<li>每个通道独立处理</li>
+<li>自然适合Bank级并行</li>
+<li>每个Bank处理一个或多个通道</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">Bank</span><span class="o">[</span><span class="n">c</span><span class="o">]</span><span class="n">存储Channel</span><span class="o">[</span><span class="n">c</span><span class="o">]</span><span class="n">的数据</span>
+<span class="n">Bank</span><span class="o">[</span><span class="n">c</span><span class="o">]</span><span class="nl">执行</span><span class="p">:</span><span class="w"> </span><span class="n">Y_dw</span><span class="o">[</span><span class="n">c</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">X</span><span class="o">[</span><span class="n">c</span><span class="o">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">W_dw</span><span class="o">[</span><span class="n">c</span><span class="o">]</span>
+</code></pre></div>
+
+<p>逐点卷积（Pointwise）：</p>
+<ul>
+<li>转换为1×1卷积</li>
+<li>等价于矩阵乘法</li>
+<li>采用9.4.1的映射策略</li>
+</ul>
+<p>总计算量降低比：
+$$\frac{Compute_{DSC}}{Compute_{Conv}} = \frac{1}{C_{out}} + \frac{1}{K^2}$$
+对于 $K=3, C_{out}=256$，计算量降至原来的11.5%。</p>
+<ol start="4">
+<li><strong>Winograd卷积的PIM实现</strong></li>
+</ol>
+<p>Winograd算法通过预处理减少乘法次数。对于F(2,3)（2×2输出，3×3卷积核）：</p>
+<p>变换矩阵：
+$$B_T = \begin{bmatrix} 1 &amp; 0 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; 1 &amp; 0 \\ 0 &amp; -1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; -1 \end{bmatrix}$$
+PIM实现步骤：</p>
+<ol>
+<li>输入变换：$\tilde{X} = B_T X B$（使用PIM的矩阵运算）</li>
+<li>权重变换：$\tilde{W} = G W G_T$（离线预计算）</li>
+<li>逐元素乘法：$\tilde{Y} = \tilde{X} \odot \tilde{W}$（高度并行）</li>
+<li>输出变换：$Y = A_T \tilde{Y} A$</li>
+</ol>
+<p>乘法减少率：
+$$\frac{Mult_{Winograd}}{Mult_{Direct}} = \frac{(m+r-1)^2}{m^2 r^2}$$
+对于F(2,3)：$\frac{16}{36} = 44.4\%$</p>
+<h3 id="943">9.4.3 激活函数与非线性操作</h3>
+<p>非线性激活函数是神经网络的关键组件，但在PIM中实现较为困难。主要策略包括查找表（LUT）、分段线性近似和专用硬件。</p>
+<ol>
+<li><strong>查找表实现</strong></li>
+</ol>
+<p>将激活函数预计算并存储在SRAM中：</p>
+<div class="codehilite"><pre><span></span><code><span class="nl">ReLU</span><span class="p">:</span><span class="w">    </span><span class="n">LUT</span><span class="o">[</span><span class="n">x</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<span class="nl">Sigmoid</span><span class="p">:</span><span class="w"> </span><span class="n">LUT</span><span class="o">[</span><span class="n">x</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="nf">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">))</span>
+<span class="nl">Tanh</span><span class="p">:</span><span class="w">    </span><span class="n">LUT</span><span class="o">[</span><span class="n">x</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tanh</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</code></pre></div>
+
+<p>地址映射（8-bit量化）：
+$$addr = \lfloor \frac{x - x_{min}}{x_{max} - x_{min}} \times 255 \rfloor$$
+存储开销：</p>
+<ul>
+<li>8-bit输入/输出：256 Bytes</li>
+<li>16-bit精度：512 Bytes</li>
+<li>多函数支持：N × 基础大小</li>
+</ul>
+<ol start="2">
+<li><strong>分段线性近似</strong></li>
+</ol>
+<p>将非线性函数分段线性化：
+$$f(x) \approx \begin{cases}
+a_0x + b_0, &amp; x \in [x_0, x_1) \\
+a_1x + b_1, &amp; x \in [x_1, x_2) \\
+\vdots \\
+a_nx + b_n, &amp; x \in [x_n, x_{n+1})
+\end{cases}$$
+PIM实现：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">segment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">binary_search</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">breakpoints</span><span class="err">[]</span><span class="p">)</span>
+<span class="k">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">slopes</span><span class="o">[</span><span class="n">segment</span><span class="o">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">intercepts</span><span class="o">[</span><span class="n">segment</span><span class="o">]</span>
+</code></pre></div>
+
+<p>误差控制：
+$$\epsilon_{max} = \max_{x \in [x_i, x_{i+1}]} |f(x) - (a_ix + b_i)|$$
+对于ReLU6，只需2段；对于Sigmoid，通常需要4-8段以达到1%精度。</p>
+<ol start="3">
+<li><strong>GELU的高效近似</strong></li>
+</ol>
+<p>GELU激活函数：$GELU(x) = x \cdot \Phi(x)$，其中 $\Phi$ 是高斯累积分布函数。</p>
+<p>PIM友好的近似：
+$$GELU(x) \approx 0.5x\left(1 + \tanh\left[\sqrt{\frac{2}{\pi}}\left(x + 0.044715x^3\right)\right]\right)$$
+分解为PIM操作：</p>
+<ol>
+<li>计算 $x^3$：两次乘法</li>
+<li>线性组合：$y = x + 0.044715x^3$</li>
+<li>缩放：$z = 0.7978845y$</li>
+<li>Tanh查表：$t = \tanh(z)$</li>
+<li>
+<p>最终计算：$0.5x(1+t)$</p>
+</li>
+<li>
+<p><strong>Softmax的分布式计算</strong></p>
+</li>
+</ol>
+<p>Softmax需要全局归一化：$y_i = \frac{e^{x_i}}{\sum_j e^{x_j}}$</p>
+<p>PIM分布式实现：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Step</span><span class="w"> </span><span class="mi">1</span><span class="err">:</span><span class="w"> </span><span class="n">各Bank计算局部最大值</span>
+<span class="n">max_local</span><span class="o">[</span><span class="n">bank</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">x</span><span class="o">[</span><span class="n">bank_start:bank_end</span><span class="o">]</span><span class="p">)</span>
+
+<span class="n">Step</span><span class="w"> </span><span class="mi">2</span><span class="err">:</span><span class="w"> </span><span class="n">全局归约得到最大值</span>
+<span class="n">max_global</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">max_local</span><span class="o">[</span><span class="n">:</span><span class="o">]</span><span class="p">)</span>
+
+<span class="n">Step</span><span class="w"> </span><span class="mi">3</span><span class="err">:</span><span class="w"> </span><span class="n">计算稳定的指数</span><span class="err">（</span><span class="n">避免溢出</span><span class="err">）</span>
+<span class="n">exp_x</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">exp</span><span class="p">(</span><span class="n">x</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">max_global</span><span class="p">)</span>
+
+<span class="n">Step</span><span class="w"> </span><span class="mi">4</span><span class="err">:</span><span class="w"> </span><span class="n">局部求和</span>
+<span class="n">sum_local</span><span class="o">[</span><span class="n">bank</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">exp_x</span><span class="o">[</span><span class="n">bank_start:bank_end</span><span class="o">]</span><span class="p">)</span>
+
+<span class="n">Step</span><span class="w"> </span><span class="mi">5</span><span class="err">:</span><span class="w"> </span><span class="n">全局归约</span>
+<span class="n">sum_global</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">sum_local</span><span class="o">[</span><span class="n">:</span><span class="o">]</span><span class="p">)</span>
+
+<span class="n">Step</span><span class="w"> </span><span class="mi">6</span><span class="err">:</span><span class="w"> </span><span class="n">归一化</span>
+<span class="n">y</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exp_x</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">sum_global</span>
+</code></pre></div>
+
+<p>通信开销：2次全局归约，O(log(NumBanks))</p>
+<h3 id="944">9.4.4 数据布局优化</h3>
+<p>数据布局直接影响PIM的访问效率和并行度。优化目标是最大化空间局部性和Bank级并行。</p>
+<ol>
+<li><strong>通道优先 vs 空间优先</strong></li>
+</ol>
+<p>两种主要布局方式：</p>
+<ul>
+<li>NCHW：批次-通道-高度-宽度</li>
+<li>NHWC：批次-高度-宽度-通道</li>
+</ul>
+<p>PIM偏好分析：</p>
+<div class="codehilite"><pre><span></span><code>卷积层：NCHW更优（通道间独立计算）
+全连接层：NHWC更优（向量化操作）
+深度卷积：NHWC更优（通道内计算）
+</code></pre></div>
+
+<p>转换开销：
+$$T_{transform} = \frac{DataSize}{Bandwidth} + N \times T_{permute}$$</p>
+<ol start="2">
+<li><strong>Bank交织策略</strong></li>
+</ol>
+<p>将数据交织存储以提高并行度：</p>
+<div class="codehilite"><pre><span></span><code><span class="err">传统布局</span><span class="o">:</span>
+<span class="n">Bank0</span><span class="o">:</span><span class="w"> </span><span class="n">A</span><span class="o">[</span><span class="mi">0</span><span class="o">:</span><span class="mi">1024</span><span class="o">]</span>
+<span class="n">Bank1</span><span class="o">:</span><span class="w"> </span><span class="n">A</span><span class="o">[</span><span class="mi">1024</span><span class="o">:</span><span class="mi">2048</span><span class="o">]</span>
+<span class="o">...</span>
+
+<span class="err">交织布局</span><span class="o">:</span>
+<span class="n">Bank0</span><span class="o">:</span><span class="w"> </span><span class="n">A</span><span class="o">[</span><span class="mi">0</span><span class="o">,</span><span class="mi">128</span><span class="o">,</span><span class="mi">256</span><span class="o">,...]</span>
+<span class="n">Bank1</span><span class="o">:</span><span class="w"> </span><span class="n">A</span><span class="o">[</span><span class="mi">1</span><span class="o">,</span><span class="mi">129</span><span class="o">,</span><span class="mi">257</span><span class="o">,...]</span>
+<span class="o">...</span>
+</code></pre></div>
+
+<p>交织粒度选择：</p>
+<ul>
+<li>细粒度（字级）：最大并行度，但地址计算复杂</li>
+<li>粗粒度（页级）：简单管理，但可能负载不均</li>
+<li>自适应：根据访问模式动态调整</li>
+</ul>
+<ol start="3">
+<li><strong>稀疏数据的紧凑存储</strong></li>
+</ol>
+<p>对于稀疏张量，采用压缩格式减少存储和带宽：</p>
+<p>COO格式（坐标格式）：</p>
+<div class="codehilite"><pre><span></span><code>values: [1.2, 3.4, 5.6, ...]
+rows:   [0, 1, 1, ...]
+cols:   [2, 0, 3, ...]
+</code></pre></div>
+
+<p>CSR格式的Bank映射：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Bank</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="n">存储第i行的非零元素</span>
+<span class="n">row_ptr</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="n">指向Bank</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="n">的起始位置</span>
+<span class="n">动态负载均衡</span><span class="err">：</span><span class="n">根据nnz</span><span class="p">(</span><span class="k">row</span><span class="p">)</span><span class="n">分配Bank</span>
+</code></pre></div>
+
+<p>压缩率：
+$$CompressionRatio = \frac{1}{sparsity} \times \frac{ElementSize}{ElementSize + 2 \times IndexSize}$$
+对于90%稀疏度的FP16矩阵（16-bit索引）：
+$$CR = 10 \times \frac{16}{16 + 32} = 3.33×$$</p>
+<ol start="4">
+<li><strong>预取与双缓冲</strong></li>
+</ol>
+<p>隐藏数据传输延迟的关键技术：</p>
+<div class="codehilite"><pre><span></span><code>Buffer A: 当前计算数据
+Buffer B: 预取下一批数据
+
+while (has_more_data):
+    parallel:
+        compute(Buffer A)
+        prefetch(Buffer B)
+    swap(Buffer A, Buffer B)
+</code></pre></div>
+
+<p>缓冲区大小优化：
+$$BufferSize = \max(ComputeTime, TransferTime) \times Bandwidth$$
+保证计算和传输完全重叠。</p>
+<ol start="5">
+<li><strong>数据对齐与填充</strong></li>
+</ol>
+<p>PIM硬件通常要求特定的对齐：</p>
+<div class="codehilite"><pre><span></span><code>对齐要求：64-byte（缓存行）
+原始大小：1000 × 1000
+填充后：1024 × 1024（2的幂次，便于地址计算）
+</code></pre></div>
+
+<p>填充开销：
+$$OverheadRatio = \frac{AlignedSize - OriginalSize}{OriginalSize}$$</p>
+<p>权衡：填充开销 vs 访问效率提升</p>
+<h2 id="95-samsung-hbm-pimupmem">9.5 工业界案例：Samsung HBM-PIM与UPMEM</h2>
+<p>本节通过分析两个代表性的商用PIM产品，展示数字存内计算从概念到产品的技术演进。Samsung HBM-PIM代表了高端服务器市场的解决方案，而UPMEM则面向通用计算的大规模部署。</p>
+<h3 id="951-samsung-hbm-pim">9.5.1 Samsung HBM-PIM架构分析</h3>
+<p>Samsung HBM-PIM是业界首个量产的HBM集成PIM解决方案，于2021年正式发布。它在标准HBM2 Aquabolt基础上集成了可编程计算单元（PCU），实现了存储与计算的深度融合。</p>
+<p><strong>架构概览：</strong></p>
+<div class="codehilite"><pre><span></span><code>┌─────────────────────────────────┐
+│        Host Processor           │
+└─────────────┬───────────────────┘
+              │ HBM Interface
+┌─────────────┴───────────────────┐
+│         Base Logic Die          │
+│  ┌─────────────────────────┐    │
+│  │  Command Processor      │    │
+│  │  PIM Controller         │    │
+│  │  Data Router            │    │
+│  └─────────────────────────┘    │
+└─────────────┬───────────────────┘
+              │ TSV Array (&gt;5000)
+┌─────────────┴───────────────────┐
+│         DRAM Stack              │
+│  ┌──────────────────────┐       │
+│  │ Bank 0 │ PCU 0       │       │
+│  ├──────────────────────┤       │
+│  │ Bank 1 │ PCU 1       │       │
+│  ├──────────────────────┤       │
+│  │  ...   │  ...        │       │
+│  ├──────────────────────┤       │
+│  │ Bank 15│ PCU 15      │×8层   │
+│  └──────────────────────┘       │
+└─────────────────────────────────┘
+</code></pre></div>
+
+<p><strong>关键规格：</strong></p>
+<ul>
+<li>容量：16GB（8层×2GB）</li>
+<li>带宽：410 GB/s（外部），1.2 TB/s（内部）</li>
+<li>PCU数量：128个（16 Banks × 8层）</li>
+<li>计算能力：1.2 TFLOPS（FP16）</li>
+<li>功耗：~20W（包含计算）</li>
+</ul>
+<p><strong>PCU微架构：</strong></p>
+<p>每个PCU包含：</p>
+<div class="codehilite"><pre><span></span><code>┌──────────────────────────────┐
+│      Bank Row Buffer (8KB)    │
+├──────────────────────────────┤
+│   Programmable MAC Unit       │
+│   ┌────┬────┬────┬────┐      │
+│   │MAC0│MAC1│MAC2│MAC3│ ×4   │
+│   └────┴────┴────┴────┘      │
+├──────────────────────────────┤
+│   Vector Register File        │
+│      (16 × 256-bit)          │
+├──────────────────────────────┤
+│   Scalar Unit &amp; Control       │
+└──────────────────────────────┘
+</code></pre></div>
+
+<p>MAC单元特性：</p>
+<ul>
+<li>16-bit定点运算</li>
+<li>支持INT16/INT8/Binary</li>
+<li>流水线深度：3级</li>
+<li>峰值吞吐：16 ops/cycle</li>
+</ul>
+<p><strong>编程模型：</strong></p>
+<p>Samsung HBM-PIM采用SIMD编程模型，所有PCU执行相同指令：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// PIM指令示例</span>
+<span class="n">PIM_MAC</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="n">src1</span><span class="p">,</span><span class="w"> </span><span class="n">src2</span><span class="p">,</span><span class="w"> </span><span class="n">acc</span><span class="p">);</span><span class="w">  </span><span class="c1">// MAC操作</span>
+<span class="n">PIM_ADD</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="n">src1</span><span class="p">,</span><span class="w"> </span><span class="n">src2</span><span class="p">);</span><span class="w">       </span><span class="c1">// 向量加法</span>
+<span class="n">PIM_RELU</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="n">src</span><span class="p">);</span><span class="w">             </span><span class="c1">// 激活函数</span>
+<span class="n">PIM_LOAD</span><span class="p">(</span><span class="n">reg</span><span class="p">,</span><span class="w"> </span><span class="n">addr</span><span class="p">);</span><span class="w">            </span><span class="c1">// 从Bank加载</span>
+<span class="n">PIM_STORE</span><span class="p">(</span><span class="n">addr</span><span class="p">,</span><span class="w"> </span><span class="n">reg</span><span class="p">);</span><span class="w">           </span><span class="c1">// 存储到Bank</span>
+</code></pre></div>
+
+<p>编译器自动将高层算子映射到PIM指令序列：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># PyTorch层</span>
+<span class="n">output</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">linear</span><span class="p">(</span><span class="nb">input</span><span class="p">,</span> <span class="n">weight</span><span class="p">,</span> <span class="n">bias</span><span class="p">)</span>
+
+<span class="c1"># 编译后的PIM代码</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">TILE_M</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">TILE_N</span><span class="p">):</span>
+        <span class="n">PIM_LOAD</span><span class="p">(</span><span class="n">R0</span><span class="p">,</span> <span class="n">weight</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">TILE_M</span><span class="p">])</span>
+        <span class="n">PIM_LOAD</span><span class="p">(</span><span class="n">R1</span><span class="p">,</span> <span class="nb">input</span><span class="p">[</span><span class="n">j</span><span class="p">:</span><span class="n">j</span><span class="o">+</span><span class="n">TILE_N</span><span class="p">])</span>
+        <span class="n">PIM_MAC</span><span class="p">(</span><span class="n">R2</span><span class="p">,</span> <span class="n">R0</span><span class="p">,</span> <span class="n">R1</span><span class="p">,</span> <span class="n">R2</span><span class="p">)</span>
+        <span class="n">PIM_ADD</span><span class="p">(</span><span class="n">R2</span><span class="p">,</span> <span class="n">R2</span><span class="p">,</span> <span class="n">bias</span><span class="p">)</span>
+        <span class="n">PIM_RELU</span><span class="p">(</span><span class="n">R2</span><span class="p">,</span> <span class="n">R2</span><span class="p">)</span>
+        <span class="n">PIM_STORE</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">],</span> <span class="n">R2</span><span class="p">)</span>
+</code></pre></div>
+
+<p><strong>性能优化技术：</strong></p>
+<ol>
+<li><strong>Bank级流水线：</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="err">时刻</span><span class="n">t</span><span class="o">:</span><span class="w">   </span><span class="n">Bank0执行计算</span>
+<span class="err">时刻</span><span class="n">t</span><span class="o">+</span><span class="mi">1</span><span class="o">:</span><span class="w"> </span><span class="n">Bank0写回</span><span class="err">，</span><span class="n">Bank1执行计算</span>
+<span class="err">时刻</span><span class="n">t</span><span class="o">+</span><span class="mi">2</span><span class="o">:</span><span class="w"> </span><span class="n">Bank1写回</span><span class="err">，</span><span class="n">Bank2执行计算</span>
+</code></pre></div>
+
+<ol start="2">
+<li>
+<p><strong>数据预取机制：</strong>
+   - 硬件预取器识别访问模式
+   - 提前将数据加载到row buffer
+   - 隐藏DRAM访问延迟</p>
+</li>
+<li>
+<p><strong>稀疏加速：</strong>
+   - 零值检测单元
+   - 跳过零权重的MAC操作
+   - 稀疏度50%时加速1.8×</p>
+</li>
+</ol>
+<h3 id="952-upmem-dpu">9.5.2 UPMEM DPU设计</h3>
+<p>UPMEM是首个商用的通用型PIM处理器，采用标准DDR4 DIMM封装，可直接插入现有服务器。每个DIMM包含多个DPU（DRAM Processing Unit），实现真正的大规模并行计算。</p>
+<p><strong>DPU架构：</strong></p>
+<div class="codehilite"><pre><span></span><code>┌─────────────────────────┐
+│    DPU Core (32-bit)    │
+│  ┌──────────────────┐   │
+│  │  24 GP Registers │   │
+│  │  Condition Codes │   │
+│  │  Program Counter │   │
+│  └──────────────────┘   │
+├─────────────────────────┤
+│   14-stage Pipeline     │
+│  - Fetch (2 stages)     │
+│  - Decode (2 stages)    │
+│  - Execute (8 stages)   │
+│  - Writeback (2 stages) │
+├─────────────────────────┤
+│    24KB IRAM            │
+│    (Instruction RAM)    │
+├─────────────────────────┤
+│    64KB WRAM            │
+│    (Working RAM)        │
+├─────────────────────────┤
+│    64MB MRAM            │
+│    (Main RAM - DRAM)    │
+└─────────────────────────┘
+</code></pre></div>
+
+<p><strong>关键特性：</strong></p>
+<ul>
+<li>频率：350-500 MHz</li>
+<li>指令集：专用RISC ISA</li>
+<li>并行度：每DIMM 128-256个DPU</li>
+<li>功耗：~1W per DPU</li>
+<li>内存带宽：14 GB/s per DPU（内部）</li>
+</ul>
+<p><strong>三级存储层次：</strong></p>
+<ol>
+<li>
+<p><strong>WRAM（工作内存）：</strong>
+   - 64KB SRAM
+   - 单周期访问
+   - 用于频繁访问的数据</p>
+</li>
+<li>
+<p><strong>MRAM（主内存）：</strong>
+   - 64MB DRAM
+   - ~100周期访问延迟
+   - DMA传输到WRAM</p>
+</li>
+<li>
+<p><strong>IRAM（指令内存）：</strong>
+   - 24KB专用指令存储
+   - 支持循环缓冲优化</p>
+</li>
+</ol>
+<p><strong>编程接口：</strong></p>
+<p>UPMEM提供C语言SDK和运行时API：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Host端代码</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;dpu.h&gt;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">dpu_set_t</span><span class="w"> </span><span class="n">dpu_set</span><span class="p">;</span>
+<span class="n">DPU_ASSERT</span><span class="p">(</span><span class="n">dpu_alloc</span><span class="p">(</span><span class="n">NR_DPUS</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dpu_set</span><span class="p">));</span>
+
+<span class="c1">// 加载程序到DPU</span>
+<span class="n">DPU_ASSERT</span><span class="p">(</span><span class="n">dpu_load</span><span class="p">(</span><span class="n">dpu_set</span><span class="p">,</span><span class="w"> </span><span class="n">DPU_BINARY</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">));</span>
+
+<span class="c1">// 广播数据到所有DPU</span>
+<span class="n">DPU_FOREACH</span><span class="p">(</span><span class="n">dpu_set</span><span class="p">,</span><span class="w"> </span><span class="n">dpu</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">DPU_ASSERT</span><span class="p">(</span><span class="n">dpu_copy_to</span><span class="p">(</span><span class="n">dpu</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;input_data&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                          </span><span class="o">&amp;</span><span class="n">input</span><span class="p">[</span><span class="n">dpu_id</span><span class="p">],</span><span class="w"> </span><span class="n">size</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="c1">// 启动DPU执行</span>
+<span class="n">DPU_ASSERT</span><span class="p">(</span><span class="n">dpu_launch</span><span class="p">(</span><span class="n">dpu_set</span><span class="p">,</span><span class="w"> </span><span class="n">DPU_SYNCHRONOUS</span><span class="p">));</span>
+
+<span class="c1">// 收集结果</span>
+<span class="n">DPU_FOREACH</span><span class="p">(</span><span class="n">dpu_set</span><span class="p">,</span><span class="w"> </span><span class="n">dpu</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">DPU_ASSERT</span><span class="p">(</span><span class="n">dpu_copy_from</span><span class="p">(</span><span class="n">dpu</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;output_data&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                            </span><span class="o">&amp;</span><span class="n">output</span><span class="p">[</span><span class="n">dpu_id</span><span class="p">],</span><span class="w"> </span><span class="n">size</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>DPU端核心代码：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// DPU端代码</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;mram.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;perfcounter.h&gt;</span>
+
+<span class="n">__mram_noinit</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">input_data</span><span class="p">[</span><span class="n">INPUT_SIZE</span><span class="p">];</span>
+<span class="n">__mram_noinit</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">output_data</span><span class="p">[</span><span class="n">OUTPUT_SIZE</span><span class="p">];</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 从MRAM加载到WRAM</span>
+<span class="w">    </span><span class="n">mram_read</span><span class="p">(</span><span class="n">input_data</span><span class="p">,</span><span class="w"> </span><span class="n">wram_buffer</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// 执行计算</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">size</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">result</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">process</span><span class="p">(</span><span class="n">wram_buffer</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 写回MRAM</span>
+<span class="w">    </span><span class="n">mram_write</span><span class="p">(</span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">output_data</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>性能优化策略：</strong></p>
+<ol>
+<li>
+<p><strong>WRAM管理：</strong>
+   - 双缓冲技术
+   - 软件流水线
+   - 数据预取</p>
+</li>
+<li>
+<p><strong>DPU间通信：</strong>
+   - 通过host中转
+   - 批量同步减少开销
+   - 局部归约优化</p>
+</li>
+<li>
+<p><strong>负载均衡：</strong>
+   - 静态任务划分
+   - 工作窃取机制
+   - 动态重分配</p>
+</li>
+</ol>
+<h3 id="953">9.5.3 性能与功耗评估</h3>
+<p><strong>Samsung HBM-PIM性能分析：</strong></p>
+<p>在实际AI工作负载上的表现：</p>
+<p>| 工作负载 | 传统HBM | HBM-PIM | 加速比 | 能效提升 |</p>
+<table>
+<thead>
+<tr>
+<th>工作负载</th>
+<th>传统HBM</th>
+<th>HBM-PIM</th>
+<th>加速比</th>
+<th>能效提升</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BERT-Base</td>
+<td>100ms</td>
+<td>35ms</td>
+<td>2.86×</td>
+<td>2.3×</td>
+</tr>
+<tr>
+<td>ResNet-50</td>
+<td>15ms</td>
+<td>8ms</td>
+<td>1.88×</td>
+<td>1.6×</td>
+</tr>
+<tr>
+<td>LSTM</td>
+<td>120ms</td>
+<td>28ms</td>
+<td>4.29×</td>
+<td>3.8×</td>
+</tr>
+<tr>
+<td>Recommendation</td>
+<td>80ms</td>
+<td>18ms</td>
+<td>4.44×</td>
+<td>4.1×</td>
+</tr>
+</tbody>
+</table>
+<p>性能提升来源分析：</p>
+<ul>
+<li>带宽提升贡献：40%</li>
+<li>数据搬移减少：35%</li>
+<li>并行度提升：25%</li>
+</ul>
+<p>功耗分解（20W总功耗）：</p>
+<div class="codehilite"><pre><span></span><code>DRAM刷新：    3W (15%)
+DRAM访问：    5W (25%)
+PIM计算：     8W (40%)
+控制逻辑：    2W (10%)
+I/O接口：     2W (10%)
+</code></pre></div>
+
+<p><strong>UPMEM DPU性能评估：</strong></p>
+<p>基准测试结果（256 DPU系统）：</p>
+<p>| 应用类型 | CPU基线 | UPMEM | 加速比 | 能效比 |</p>
+<table>
+<thead>
+<tr>
+<th>应用类型</th>
+<th>CPU基线</th>
+<th>UPMEM</th>
+<th>加速比</th>
+<th>能效比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基因组分析</td>
+<td>1.0×</td>
+<td>12.5×</td>
+<td>12.5×</td>
+<td>8.7×</td>
+</tr>
+<tr>
+<td>数据库Join</td>
+<td>1.0×</td>
+<td>3.8×</td>
+<td>3.8×</td>
+<td>15.2×</td>
+</tr>
+<tr>
+<td>图遍历</td>
+<td>1.0×</td>
+<td>5.2×</td>
+<td>5.2×</td>
+<td>10.1×</td>
+</tr>
+<tr>
+<td>稀疏矩阵</td>
+<td>1.0×</td>
+<td>7.6×</td>
+<td>7.6×</td>
+<td>12.3×</td>
+</tr>
+</tbody>
+</table>
+<p>扩展性分析：</p>
+<div class="codehilite"><pre><span></span><code>DPU数量  吞吐量   效率
+1        1.0×     100%
+16       15.2×    95%
+64       58.8×    92%
+256      225×     88%
+1024     860×     84%
+</code></pre></div>
+
+<p><strong>对比分析：</strong></p>
+<p>| 特性 | Samsung HBM-PIM | UPMEM DPU |</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Samsung HBM-PIM</th>
+<th>UPMEM DPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标市场</td>
+<td>AI加速</td>
+<td>通用计算</td>
+</tr>
+<tr>
+<td>集成度</td>
+<td>高（HBM内）</td>
+<td>中（DDR4）</td>
+</tr>
+<tr>
+<td>编程模型</td>
+<td>SIMD</td>
+<td>MIMD</td>
+</tr>
+<tr>
+<td>单位算力</td>
+<td>高</td>
+<td>中</td>
+</tr>
+<tr>
+<td>灵活性</td>
+<td>低</td>
+<td>高</td>
+</tr>
+<tr>
+<td>部署成本</td>
+<td>高</td>
+<td>低</td>
+</tr>
+</tbody>
+</table>
+<h3 id="954">9.5.4 应用场景与局限性</h3>
+<p><strong>Samsung HBM-PIM适用场景：</strong></p>
+<ol>
+<li>
+<p><strong>推荐系统：</strong>
+   - 大规模embedding查表
+   - 稀疏特征交叉
+   - 内存带宽密集</p>
+</li>
+<li>
+<p><strong>自然语言处理：</strong>
+   - Attention计算
+   - 大词表softmax
+   - Beam search</p>
+</li>
+<li>
+<p><strong>科学计算：</strong>
+   - 稀疏线性代数
+   - 图神经网络
+   - 分子动力学模拟</p>
+</li>
+</ol>
+<p><strong>UPMEM DPU适用场景：</strong></p>
+<ol>
+<li>
+<p><strong>数据库加速：</strong>
+   - 并行扫描
+   - Hash join
+   - 聚合操作</p>
+</li>
+<li>
+<p><strong>生物信息学：</strong>
+   - 序列比对
+   - 基因组装
+   - 变异检测</p>
+</li>
+<li>
+<p><strong>数据分析：</strong>
+   - 时间序列处理
+   - 模式匹配
+   - 数据压缩</p>
+</li>
+</ol>
+<p><strong>技术局限性：</strong></p>
+<ol>
+<li>
+<p><strong>编程复杂性：</strong>
+   - 需要重写算法
+   - 数据布局优化困难
+   - 调试工具不完善</p>
+</li>
+<li>
+<p><strong>硬件约束：</strong>
+   - 固定的计算能力
+   - 有限的局部存储
+   - 缺乏浮点支持（部分产品）</p>
+</li>
+<li>
+<p><strong>生态系统：</strong>
+   - 软件栈不成熟
+   - 缺乏标准化接口
+   - 有限的框架支持</p>
+</li>
+<li>
+<p><strong>成本效益：</strong>
+   - 初期投资高
+   - 需要专门优化
+   - ROI周期长</p>
+</li>
+</ol>
+<p><strong>未来发展方向：</strong></p>
+<ol>
+<li>
+<p><strong>标准化：</strong>
+   - 统一编程模型
+   - 标准化接口（如CXL）
+   - 开放生态系统</p>
+</li>
+<li>
+<p><strong>架构演进：</strong>
+   - 支持更复杂运算
+   - 改进互连架构
+   - 集成专用加速器</p>
+</li>
+<li>
+<p><strong>软件优化：</strong>
+   - 自动并行化编译器
+   - 高层抽象框架
+   - 性能分析工具</p>
+</li>
+<li>
+<p><strong>应用拓展：</strong>
+   - 边缘AI推理
+   - 实时分析
+   - 新兴工作负载</p>
+</li>
+</ol>
+<h2 id="96">9.6 高级话题：近数据计算的缓存一致性</h2>
+<h3 id="961">9.6.1 缓存一致性协议挑战</h3>
+<h3 id="962-pim">9.6.2 PIM感知的缓存管理</h3>
+<h3 id="963">9.6.3 虚拟内存与地址转换</h3>
+<h3 id="964-pim">9.6.4 多核PIM系统的同步机制</h3>
+<h2 id="_1">本章小结</h2>
+<h2 id="_2">练习题</h2>
+<h2 id="_3">常见陷阱与错误</h2>
+<h2 id="_4">最佳实践检查清单</h2>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter8.html" class="nav-link prev">← 第8章：存储层次优化</a><a href="chapter10.html" class="nav-link next">第10章：模拟计算低功耗电路设计 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

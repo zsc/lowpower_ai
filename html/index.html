@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>低功耗AI推理芯片设计教程</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item active" >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">低功耗AI推理芯片设计教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：低功耗AI芯片概述</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：神经网络压缩基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：稀疏化与结构化稀疏</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：高效卷积算法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：Transformer的低功耗实现</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：近似计算技术</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：数据流架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：存储层次优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：数字存内计算架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：模拟计算低功耗电路设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：模拟存内计算架构</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：异步电路设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：多电压域设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：时钟与电源管理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：低功耗物理设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：EDA工具链与功耗优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：布局布线的功耗优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第18章：2.5D/3D封装技术</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第19章：封装级热管理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第20章：电源完整性设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第21章：可穿戴设备AI芯片</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter22.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第22章：CMOS图像传感器低功耗设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter23.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第23章：智能安防芯片设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter24.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第24章：自动驾驶推理芯片</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter25.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第25章：具身智能处理器</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter26.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第26章：软硬件协同优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter27.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第27章：基准测试与能效评估</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter28.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第28章：未来趋势与展望</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="ai">低功耗AI推理芯片设计教程</h1>
+<h2 id="_1">前言</h2>
+<p>本教程系统介绍低功耗AI推理芯片的前后端设计技术，涵盖从算法优化、架构设计到物理实现的完整流程。面向有经验的程序员和AI科学家，通过理论分析、工业案例和大量习题，帮助读者掌握设计高能效AI芯片的核心技术。</p>
+<h2 id="_2">目标读者</h2>
+<ul>
+<li>熟悉深度学习基础的AI研究者</li>
+<li>了解数字电路设计的硬件工程师  </li>
+<li>希望深入理解AI芯片设计的系统架构师</li>
+<li>从事边缘AI产品开发的技术负责人</li>
+</ul>
+<h2 id="_3">教程特色</h2>
+<ul>
+<li><strong>理论与实践结合</strong>：每个概念都配有工业界实际案例</li>
+<li><strong>系统性覆盖</strong>：从算法到封装的全栈优化技术</li>
+<li><strong>场景导向</strong>：涵盖可穿戴、安防、自动驾驶、具身智能等应用</li>
+<li><strong>丰富习题</strong>：每章6-8道习题，包含基础巩固和开放思考</li>
+</ul>
+<h2 id="_4">目录</h2>
+<h3 id="_5">第一部分：基础篇</h3>
+<h4 id="1ai"><a href="chapter1.html">第1章：低功耗AI芯片概述</a></h4>
+<ul>
+<li>1.1 AI推理的功耗挑战</li>
+<li>1.2 功耗组成：动态功耗vs静态功耗</li>
+<li>1.3 能效指标：TOPS/W的含义与局限</li>
+<li>1.4 低功耗设计的层次化方法</li>
+<li>1.5 工业界案例：Apple Neural Engine演进</li>
+<li>1.6 <strong>高级话题</strong>：Landauer极限与可逆计算</li>
+</ul>
+<h4 id="2"><a href="chapter2.html">第2章：神经网络压缩基础</a></h4>
+<ul>
+<li>2.1 量化技术：INT8/INT4/二值网络</li>
+<li>2.2 剪枝策略：结构化vs非结构化</li>
+<li>2.3 知识蒸馏在推理芯片中的应用</li>
+<li>2.4 混合精度推理</li>
+<li>2.5 工业界案例：Qualcomm Hexagon DSP的量化策略</li>
+<li>2.6 <strong>高级话题</strong>：量化感知训练与后训练量化的硬件影响</li>
+</ul>
+<h4 id="3"><a href="chapter3.html">第3章：稀疏化与结构化稀疏</a></h4>
+<ul>
+<li>3.1 稀疏的数学基础</li>
+<li>3.2 2:4结构化稀疏及硬件支持</li>
+<li>3.3 块稀疏与向量稀疏</li>
+<li>3.4 稀疏索引与存储格式</li>
+<li>3.5 工业界案例：NVIDIA Ampere稀疏张量核心</li>
+<li>3.6 <strong>高级话题</strong>：动态稀疏与自适应计算图</li>
+</ul>
+<h3 id="_6">第二部分：算法优化篇</h3>
+<h4 id="4"><a href="chapter4.html">第4章：高效卷积算法</a></h4>
+<ul>
+<li>4.1 Winograd变换原理与实现</li>
+<li>4.2 FFT卷积的功耗权衡</li>
+<li>4.3 深度可分离卷积优化</li>
+<li>4.4 Im2col vs Direct Convolution</li>
+<li>4.5 工业界案例：Google Edge TPU的卷积引擎</li>
+<li>4.6 <strong>高级话题</strong>：基于数论变换(NTT)的无误差卷积</li>
+</ul>
+<h4 id="5transformer"><a href="chapter5.html">第5章：Transformer的低功耗实现</a></h4>
+<ul>
+<li>5.1 注意力机制的计算复杂度</li>
+<li>5.2 Flash Attention与线性注意力</li>
+<li>5.3 KV Cache优化策略</li>
+<li>5.4 Token剪枝与动态推理</li>
+<li>5.5 工业界案例：Qualcomm Cloud AI 100</li>
+<li>5.6 <strong>高级话题</strong>：稀疏注意力模式与因果掩码优化</li>
+</ul>
+<h4 id="6"><a href="chapter6.html">第6章：近似计算技术</a></h4>
+<ul>
+<li>6.1 近似计算的理论基础</li>
+<li>6.2 近似乘法器设计</li>
+<li>6.3 随机计算与概率推理</li>
+<li>6.4 精度-能耗权衡分析</li>
+<li>6.5 工业界案例：Intel神经拟态芯片Loihi的概率计算</li>
+<li>6.6 <strong>高级话题</strong>：误差累积分析与自适应精度控制</li>
+</ul>
+<h3 id="_7">第三部分：架构设计篇</h3>
+<h4 id="7"><a href="chapter7.html">第7章：数据流架构</a></h4>
+<ul>
+<li>7.1 脉动阵列原理</li>
+<li>7.2 空间计算架构</li>
+<li>7.3 数据重用与片上缓存层次</li>
+<li>7.4 Network-on-Chip设计</li>
+<li>7.5 工业界案例：Google TPUv4的脉动阵列</li>
+<li>7.6 <strong>高级话题</strong>：可重构数据流与CGRA优化</li>
+</ul>
+<h4 id="8"><a href="chapter8.html">第8章：存储层次优化</a></h4>
+<ul>
+<li>8.1 存储功耗模型</li>
+<li>8.2 SRAM/eDRAM/DRAM权衡</li>
+<li>8.3 数据编排与预取策略</li>
+<li>8.4 存储压缩技术</li>
+<li>8.5 工业界案例：Apple M1的统一内存架构</li>
+<li>8.6 <strong>高级话题</strong>：非均匀缓存架构(NUCA)与自适应替换策略</li>
+</ul>
+<h4 id="9"><a href="chapter9.html">第9章：数字存内计算架构</a></h4>
+<ul>
+<li>9.1 冯诺依曼瓶颈与存储墙</li>
+<li>9.2 SRAM数字存内计算</li>
+<li>9.3 DRAM-PIM架构（HBM-PIM）</li>
+<li>9.4 数字PIM的算子映射</li>
+<li>9.5 工业界案例：Samsung HBM-PIM与UPMEM</li>
+<li>9.6 <strong>高级话题</strong>：近数据计算的缓存一致性</li>
+</ul>
+<h4 id="10"><a href="chapter10.html">第10章：模拟计算低功耗电路设计</a></h4>
+<ul>
+<li>10.1 模拟计算的功耗优势原理</li>
+<li>10.2 电流模式加法树设计</li>
+<li>10.3 电荷域乘累加器（MAC）</li>
+<li>10.4 时间域计算与延迟线</li>
+<li>10.5 开关电容计算电路</li>
+<li>10.6 差分电路与共模抑制</li>
+<li>10.7 工业界案例：Mythic的模拟矩阵乘法器</li>
+<li>10.8 <strong>高级话题</strong>：随机计算与脉冲密度调制</li>
+</ul>
+<h4 id="11"><a href="chapter11.html">第11章：模拟存内计算架构</a></h4>
+<ul>
+<li>11.1 交叉开关阵列基础</li>
+<li>11.2 ReRAM/PCM的模拟计算</li>
+<li>11.3 权重映射与多比特存储</li>
+<li>11.4 ADC/DAC的功耗优化</li>
+<li>11.5 噪声、漂移与校准</li>
+<li>11.6 工业界案例：IBM相变存储计算与Analog Inference</li>
+<li>11.7 <strong>高级话题</strong>：IR Drop补偿与阵列分割</li>
+</ul>
+<h4 id="12"><a href="chapter12.html">第12章：异步电路设计</a></h4>
+<ul>
+<li>12.1 异步电路基础：QDI与束数据</li>
+<li>12.2 异步FIFO与时钟域交叉</li>
+<li>12.3 事件驱动计算模型</li>
+<li>12.4 混合同步-异步设计</li>
+<li>12.5 工业界案例：TrueNorth与Akida异步神经处理器</li>
+<li>12.6 <strong>高级话题</strong>：NULL约定逻辑与自定时环</li>
+</ul>
+<h3 id="_8">第四部分：物理设计篇</h3>
+<h4 id="13"><a href="chapter13.html">第13章：多电压域设计</a></h4>
+<ul>
+<li>13.1 电压域划分策略</li>
+<li>13.2 电平转换器设计</li>
+<li>13.3 动态电压频率调节（DVFS）</li>
+<li>13.4 近阈值与亚阈值计算</li>
+<li>13.5 工业界案例：ARM DynamIQ多核架构</li>
+<li>13.6 <strong>高级话题</strong>：自适应体偏置(ABB)与前向体偏置(FBB)</li>
+</ul>
+<h4 id="14"><a href="chapter14.html">第14章：时钟与电源管理</a></h4>
+<ul>
+<li>14.1 时钟门控技术</li>
+<li>14.2 电源门控与电源岛</li>
+<li>14.3 保持寄存器与状态保存</li>
+<li>14.4 自适应电压调节（AVS）</li>
+<li>14.5 工业界案例：Intel Movidius VPU</li>
+<li>14.6 <strong>高级话题</strong>：共振时钟与能量回收</li>
+</ul>
+<h4 id="15"><a href="chapter15.html">第15章：低功耗物理设计</a></h4>
+<ul>
+<li>15.1 多阈值电压（Multi-Vt）优化</li>
+<li>15.2 多库（Multi-Library）设计流程</li>
+<li>15.3 功耗分析方法学</li>
+<li>15.4 IR Drop与电源网络设计</li>
+<li>15.5 工业界案例：TSMC低功耗工艺平台</li>
+<li>15.6 <strong>高级话题</strong>：动态电压降(DVD)分析与补偿</li>
+</ul>
+<h4 id="16eda"><a href="chapter16.html">第16章：EDA工具链与功耗优化</a></h4>
+<ul>
+<li>16.1 RTL级功耗优化</li>
+<li>16.2 逻辑综合中的功耗约束</li>
+<li>16.3 布局布线的功耗驱动</li>
+<li>16.4 功耗仿真与分析（PTPX/Voltus）</li>
+<li>16.5 工业界案例：Synopsys Fusion Compiler AI</li>
+<li>16.6 <strong>高级话题</strong>：机器学习驱动的功耗优化</li>
+</ul>
+<h4 id="17"><a href="chapter17.html">第17章：布局布线的功耗优化</a></h4>
+<ul>
+<li>17.1 功耗驱动的布局策略</li>
+<li>17.2 时钟树综合与功耗优化</li>
+<li>17.3 电源网格优化与多电源域布线</li>
+<li>17.4 活动率驱动的单元放置</li>
+<li>17.5 有用偏斜(Useful Skew)与功耗降低</li>
+<li>17.6 工业界案例：Cadence Innovus功耗优化流程</li>
+<li>17.7 <strong>高级话题</strong>：增量式ECO与功耗修复</li>
+</ul>
+<h3 id="_9">第五部分：先进封装篇</h3>
+<h4 id="1825d3d"><a href="chapter18.html">第18章：2.5D/3D封装技术</a></h4>
+<ul>
+<li>18.1 Silicon Interposer原理</li>
+<li>18.2 TSV技术与功耗影响</li>
+<li>18.3 Chiplet架构设计</li>
+<li>18.4 Die-to-Die接口（UCIe/BoW）</li>
+<li>18.5 工业界案例：AMD MI300与Intel Ponte Vecchio</li>
+<li>18.6 <strong>高级话题</strong>：光互连与硅光子集成</li>
+</ul>
+<h4 id="19"><a href="chapter19.html">第19章：封装级热管理</a></h4>
+<ul>
+<li>19.1 热阻模型与功耗密度</li>
+<li>19.2 动态热管理（DTM）</li>
+<li>19.3 液冷与相变材料</li>
+<li>19.4 封装-芯片协同设计</li>
+<li>19.5 工业界案例：NVIDIA Grace Hopper超级芯片</li>
+<li>19.6 <strong>高级话题</strong>：微流控冷却与嵌入式冷却</li>
+</ul>
+<h4 id="20"><a href="chapter20.html">第20章：电源完整性设计</a></h4>
+<ul>
+<li>20.1 PDN阻抗与去耦策略</li>
+<li>20.2 封装级电源分配</li>
+<li>20.3 电压调节模块（VRM）设计</li>
+<li>20.4 动态负载与瞬态响应</li>
+<li>20.5 工业界案例：Apple封装级集成VRM</li>
+<li>20.6 <strong>高级话题</strong>：谐振供电与无线能量传输</li>
+</ul>
+<h3 id="_10">第六部分：应用场景篇</h3>
+<h4 id="21ai"><a href="chapter21.html">第21章：可穿戴设备AI芯片</a></h4>
+<ul>
+<li>21.1 毫瓦级功耗约束</li>
+<li>21.2 始终在线（Always-On）架构</li>
+<li>21.3 传感器融合与低功耗接口</li>
+<li>21.4 间歇计算与能量收集</li>
+<li>21.5 工业界案例：Apple Watch S9 SiP</li>
+<li>21.6 <strong>高级话题</strong>：生物信号处理与超低功耗ADC</li>
+</ul>
+<h4 id="22cmos"><a href="chapter22.html">第22章：CMOS图像传感器低功耗设计</a></h4>
+<ul>
+<li>22.1 像素阵列的功耗优化</li>
+<li>22.2 列并行ADC架构与功耗权衡</li>
+<li>22.3 事件驱动视觉传感器(DVS)</li>
+<li>22.4 背照式(BSI)与堆叠式传感器功耗</li>
+<li>22.5 智能唤醒与ROI读出</li>
+<li>22.6 工业界案例：Sony IMX与OmniVision低功耗传感器</li>
+<li>22.7 <strong>高级话题</strong>：计算成像与传感器内处理</li>
+</ul>
+<h4 id="23"><a href="chapter23.html">第23章：智能安防芯片设计</a></h4>
+<ul>
+<li>23.1 边缘视觉处理架构</li>
+<li>23.2 隐私计算与本地推理</li>
+<li>23.3 多摄像头同步处理</li>
+<li>23.4 低照度增强与ISP集成</li>
+<li>23.5 工业界案例：海思3519AV100</li>
+<li>23.6 <strong>高级话题</strong>：同态加密加速器设计</li>
+</ul>
+<h4 id="24"><a href="chapter24.html">第24章：自动驾驶推理芯片</a></h4>
+<ul>
+<li>24.1 功能安全（ISO 26262）约束</li>
+<li>24.2 实时性与确定性延迟</li>
+<li>24.3 传感器融合架构（Camera/Radar/LiDAR）</li>
+<li>24.4 冗余设计与故障容错</li>
+<li>24.5 工业界案例：NVIDIA Orin与Tesla FSD</li>
+<li>24.6 <strong>高级话题</strong>：时间触发架构与确定性网络</li>
+</ul>
+<h4 id="25"><a href="chapter25.html">第25章：具身智能处理器</a></h4>
+<ul>
+<li>25.1 机器人实时控制需求</li>
+<li>25.2 多模态感知融合</li>
+<li>25.3 边缘-云协同推理</li>
+<li>25.4 强化学习推理加速</li>
+<li>25.5 工业界案例：Qualcomm RB5平台</li>
+<li>25.6 <strong>高级话题</strong>：神经形态控制与脉冲神经网络</li>
+</ul>
+<h3 id="_11">第七部分：系统集成篇</h3>
+<h4 id="26"><a href="chapter26.html">第26章：软硬件协同优化</a></h4>
+<ul>
+<li>26.1 编译器优化策略</li>
+<li>26.2 算子融合与图优化</li>
+<li>26.3 内存分配与调度</li>
+<li>26.4 动态批处理与延迟优化</li>
+<li>26.5 工业界案例：TensorRT与CoreML</li>
+<li>26.6 <strong>高级话题</strong>：自动代码生成与多面体优化</li>
+</ul>
+<h4 id="27"><a href="chapter27.html">第27章：基准测试与能效评估</a></h4>
+<ul>
+<li>27.1 MLPerf推理基准</li>
+<li>27.2 实际工作负载分析</li>
+<li>27.3 功耗测量方法学</li>
+<li>27.4 能效建模与预测</li>
+<li>27.5 工业界案例：各厂商MLPerf提交分析</li>
+<li>27.6 <strong>高级话题</strong>：Roofline模型与性能瓶颈分析</li>
+</ul>
+<h4 id="28"><a href="chapter28.html">第28章：未来趋势与展望</a></h4>
+<ul>
+<li>28.1 神经形态计算</li>
+<li>28.2 光子AI加速器</li>
+<li>28.3 量子-经典混合计算</li>
+<li>28.4 生物启发计算架构</li>
+<li>28.5 可持续AI与碳中和</li>
+<li>28.6 <strong>高级话题</strong>：DNA存储计算与分子计算</li>
+</ul>
+<h2 id="_12">附录</h2>
+<h3 id="a"><a href="appendix_a.html">附录A：功耗分析工具使用指南</a></h3>
+<ul>
+<li>Synopsys PrimePower</li>
+<li>Cadence Voltus</li>
+<li>Mentor PowerPro</li>
+<li>开源工具链</li>
+</ul>
+<h3 id="b"><a href="appendix_b.html">附录B：常用低功耗设计检查清单</a></h3>
+<ul>
+<li>RTL编码规范</li>
+<li>综合约束模板</li>
+<li>物理设计审查要点</li>
+<li>封装设计考虑</li>
+</ul>
+<h3 id="c"><a href="appendix_c.html">附录C：术语表与缩略语</a></h3>
+<h3 id="d"><a href="appendix_d.html">附录D：参考文献与延伸阅读</a></h3>
+<h2 id="_13">使用指南</h2>
+<ol>
+<li><strong>循序渐进</strong>：建议按章节顺序学习，每章都建立在前面的基础上</li>
+<li><strong>动手实践</strong>：完成每章的练习题，加深理解</li>
+<li><strong>案例研究</strong>：仔细分析工业界案例，理解实际设计权衡</li>
+<li><strong>查漏补缺</strong>：利用"常见陷阱"和"最佳实践"章节避免常见错误</li>
+</ol>
+<h2 id="_14">版权与许可</h2>
+<p>本教程采用 CC BY-NC-SA 4.0 许可协议</p>
+<h2 id="_15">作者与贡献者</h2>
+<p>主编：[待定]
+贡献者：欢迎通过GitHub提交PR</p>
+<hr />
+<p><em>最后更新：2024年</em></p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link next">第1章：低功耗AI芯片概述 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
